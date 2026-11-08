@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/
+.DS_Store
+.impeccable/review/
+.taste-skill/
+.reports/*.tar.gz
+.reports/*.png

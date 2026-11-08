@@ -1,0 +1,3854 @@
+{
+ "url": "http://localhost:4321",
+ "at": "2026-11-08T16:02:26.872Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 9,
+   "filled": [
+    0.36,
+    0.99,
+    1,
+    0.99,
+    0.43,
+    0.47,
+    1,
+    1,
+    1
+   ],
+   "motion": {
+    "elements": 13,
+    "css": 1,
+    "transitions": 0,
+    "scripted": 12,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 7282,
+     "screens": 8.1,
+     "words": 568,
+     "img": 3,
+     "video": 0,
+     "canvas": 0,
+     "svg": 48,
+     "sections": 7,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 3,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "ampersand.webp",
+      "ampersand.webp",
+      "bloom.webp"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "КАТЯ и ИЛЬЯ",
+     "words": 3,
+     "chars": 11,
+     "lines": 1,
+     "size": 190.1,
+     "vw": 13.2,
+     "font": "Unbounded Variable",
+     "weight": 900,
+     "tracking": -0.06,
+     "leading": 0.86,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.91,
+     "top": 358,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "КАТЯ и ИЛЬЯ",
+     "words": 3,
+     "lines": 1,
+     "size": 190.1,
+     "font": "Unbounded Variable"
+    },
+    "headings": [
+     {
+      "text": "к&и",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.09,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.04,
+      "top": 32,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "КАТЯ и ИЛЬЯ",
+      "words": 3,
+      "chars": 11,
+      "lines": 1,
+      "size": 190.1,
+      "vw": 13.2,
+      "font": "Unbounded Variable",
+      "weight": 900,
+      "tracking": -0.06,
+      "leading": 0.86,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 358,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "24ч",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 64,
+      "vw": 4.4,
+      "font": "Unbounded Variable",
+      "weight": 850,
+      "tracking": -0.07,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.09,
+      "top": 664,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "Ваша идея. Наш следующий релиз.",
+      "words": 5,
+      "chars": 31,
+      "lines": 2,
+      "size": 72,
+      "vw": 5,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.045,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.53,
+      "top": 1084,
+      "mixedFonts": [
+       "Manrope Variable",
+       "Manrope Variable italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Создаём с нуля.",
+      "words": 3,
+      "chars": 15,
+      "lines": 1,
+      "size": 32.4,
+      "vw": 2.3,
+      "font": "Manrope Variable",
+      "weight": 750,
+      "tracking": -0.045,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 1310,
+      "tag": "summary",
+      "kind": "heading"
+     },
+     {
+      "text": "Давайте сделаем.",
+      "words": 2,
+      "chars": 16,
+      "lines": 2,
+      "size": 52,
+      "vw": 3.6,
+      "font": "Manrope Variable",
+      "weight": 800,
+      "tracking": -0.05,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.33,
+      "top": 1510,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "Автоматизируем.",
+      "words": 1,
+      "chars": 15,
+      "lines": 1,
+      "size": 32.4,
+      "vw": 2.3,
+      "font": "Manrope Variable",
+      "weight": 750,
+      "tracking": -0.045,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 1568,
+      "tag": "summary",
+      "kind": "heading"
+     },
+     {
+      "text": "Соединяем.",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 32.4,
+      "vw": 2.3,
+      "font": "Manrope Variable",
+      "weight": 750,
+      "tracking": -0.045,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 1668,
+      "tag": "summary",
+      "kind": "heading"
+     },
+     {
+      "text": "</>",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 30,
+      "vw": 2.1,
+      "font": "Manrope Variable",
+      "weight": 750,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.07,
+      "top": 1745,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Оживляем legacy.",
+      "words": 2,
+      "chars": 16,
+      "lines": 1,
+      "size": 32.4,
+      "vw": 2.3,
+      "font": "Manrope Variable",
+      "weight": 750,
+      "tracking": -0.045,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 1768,
+      "tag": "summary",
+      "kind": "heading"
+     },
+     {
+      "text": "Меньше слов. Больше дела.",
+      "words": 4,
+      "chars": 25,
+      "lines": 2,
+      "size": 72,
+      "vw": 5,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.045,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.32,
+      "top": 2108,
+      "mixedFonts": [
+       "Manrope Variable",
+       "Manrope Variable italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Ближе к себе.",
+      "words": 3,
+      "chars": 13,
+      "lines": 2,
+      "size": 63.4,
+      "vw": 4.4,
+      "font": "Georgia",
+      "weight": 400,
+      "tracking": -0.06,
+      "leading": 0.96,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.2,
+      "top": 2779,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "ОРБИТА",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 34,
+      "vw": 2.4,
+      "font": "Manrope Variable",
+      "weight": 700,
+      "tracking": -0.05,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.13,
+      "top": 3055,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "BLOOM",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 34,
+      "vw": 2.4,
+      "font": "Manrope Variable",
+      "weight": 700,
+      "tracking": -0.05,
+      "leading": 1.2,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.17,
+      "top": 3344,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Ваш код видел жизнь? Дадим ему новую.",
+      "words": 7,
+      "chars": 37,
+      "lines": 2,
+      "size": 46.1,
+      "vw": 3.2,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.045,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.33,
+      "top": 3616,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "От «есть идея» до «мы в эфире».",
+      "words": 7,
+      "chars": 31,
+      "lines": 2,
+      "size": 72,
+      "vw": 5,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.045,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.38,
+      "top": 3940,
+      "mixedFonts": [
+       "Manrope Variable",
+       "Manrope Variable italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "&",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 90,
+      "vw": 6.3,
+      "font": "Unbounded Variable",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.07,
+      "top": 4583,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Не один стек. Ваше решение.",
+      "words": 5,
+      "chars": 27,
+      "lines": 2,
+      "size": 72,
+      "vw": 5,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.045,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.34,
+      "top": 5218,
+      "mixedFonts": [
+       "Manrope Variable",
+       "Manrope Variable italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Astro React Python TypeScript Go AI API 1C Telegram PostgreSQL PHP n8n Docker Битрикс24 Ваш API Redis",
+      "words": 17,
+      "chars": 101,
+      "lines": 7,
+      "size": 50,
+      "vw": 3.5,
+      "font": "Manrope Variable",
+      "weight": 650,
+      "tracking": -0.05,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 5460,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "ЕСТЬ ИДЕЯ? МЫ НА СВЯЗИ.",
+      "words": 5,
+      "chars": 23,
+      "lines": 2,
+      "size": 120.2,
+      "vw": 8.3,
+      "font": "Unbounded Variable",
+      "weight": 900,
+      "tracking": -0.055,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 6233,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "к&и",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 40,
+      "vw": 2.8,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.09,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.04,
+      "top": 6862,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "КАТЯ & ИЛЬЯ",
+      "words": 3,
+      "chars": 11,
+      "lines": 1,
+      "size": 177.1,
+      "vw": 12.3,
+      "font": "Unbounded Variable",
+      "weight": 900,
+      "tracking": -0.065,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 7032,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 22,
+     "maxLines": 7,
+     "over2Lines": 1,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 2,
+     "mixedFontHeadings": 4
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Manrope Variable",
+       "share": 0.98,
+       "mono": false
+      },
+      {
+       "family": "Unbounded Variable",
+       "share": 0.01,
+       "mono": false
+      },
+      {
+       "family": "Georgia",
+       "share": 0,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      20,
+      21,
+      24,
+      25,
+      28,
+      30,
+      32,
+      34,
+      40,
+      46,
+      50,
+      52,
+      63,
+      64,
+      72,
+      90,
+      120,
+      177,
+      190
+     ],
+     "sizeCount": 31,
+     "notLoaded": [],
+     "body": {
+      "font": "Manrope Variable",
+      "size": 15,
+      "leading": 1.65,
+      "weight": 500,
+      "tracking": 0,
+      "contrast": 12
+     },
+     "measureChars": 63,
+     "max": {
+      "size": 190.1,
+      "vw": 13.2,
+      "font": "Unbounded Variable",
+      "text": "КАТЯ"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.01,
+     "centerShare": 0.05,
+     "smallText": 40
+    },
+    "eyebrows": [
+     {
+      "text": "ДВА ЧЕЛОВЕКА.ОДНА КОМАНДА.",
+      "above": "КАТЯ и ИЛЬЯ",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 10,
+      "top": 285
+     },
+     {
+      "text": "ИЗ «А ЧТО, ЕСЛИ»В «УЖЕ РАБОТАЕТ»",
+      "above": "Давайте сделаем.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 11,
+      "top": 1360
+     },
+     {
+      "text": "Сайты",
+      "above": "Автоматизируем.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": true,
+      "size": 11,
+      "top": 1505
+     },
+     {
+      "text": "</работает>",
+      "above": "</>",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 1633
+     },
+     {
+      "text": "Концепт · AI",
+      "above": "ОРБИТА",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": true,
+      "size": 10,
+      "top": 3019
+     },
+     {
+      "text": "Концепт · Web",
+      "above": "BLOOM",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": true,
+      "size": 10,
+      "top": 3313
+     },
+     {
+      "text": "БОЛЬШИЕ ПРОЕКТЫ НАЧИНАЮТСЯ С «ПРИВЕТ».",
+      "above": "ЕСТЬ ИДЕЯ? МЫ НА СВЯЗИ.",
+      "upper": false,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 10,
+      "top": 6144
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 11,
+      "top": 4187
+     },
+     {
+      "text": "02",
+      "size": 11,
+      "top": 4320
+     },
+     {
+      "text": "03",
+      "size": 11,
+      "top": 4393
+     },
+     {
+      "text": "04",
+      "size": 11,
+      "top": 4466
+     },
+     {
+      "text": "05",
+      "size": 11,
+      "top": 4539
+     },
+     {
+      "text": "06",
+      "size": 11,
+      "top": 4612
+     },
+     {
+      "text": "07",
+      "size": 11,
+      "top": 4685
+     }
+    ],
+    "color": {
+     "bodyBg": "#dceeff",
+     "bodyBgHsl": {
+      "h": 209,
+      "s": 1,
+      "l": 0.93
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#55db9c",
+       "top": 964,
+       "hsl": {
+        "h": 152,
+        "s": 0.65,
+        "l": 0.6
+       }
+      },
+      {
+       "color": "#e9ccff",
+       "top": 1998,
+       "hsl": {
+        "h": 274,
+        "s": 1,
+        "l": 0.9
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 2361,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#f6eee9",
+       "top": 2396,
+       "hsl": {
+        "h": 23,
+        "s": 0.42,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#000000",
+       "top": 3509,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+       }
+      },
+      {
+       "color": "#dceeff",
+       "top": 3830,
+       "hsl": {
+        "h": 209,
+        "s": 1,
+        "l": 0.93
+       }
+      },
+      {
+       "color": "#4da2ff",
+       "top": 6008,
+       "hsl": {
+        "h": 211,
+        "s": 1,
+        "l": 0.65
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#000000",
+       "share": 0.83
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.16
+      },
+      {
+       "color": "#dceeff",
+       "share": 0
+      },
+      {
+       "color": "#55db9c",
+       "share": 0
+      },
+      {
+       "color": "#5c4ade",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#000000",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 0
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 5,
+     "inHero": 3,
+     "radius": "pill",
+     "height": 54,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Перейти к содержимому",
+      "Обсудить проект",
+      "Давайте сделаем"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 21,
+     "hairlineSamples": [
+      "details.service 624px",
+      "details.service 624px",
+      "details.service 624px",
+      "details.service 624px",
+      "div.art-window-bar 520px"
+     ],
+     "outlinedBoxes": 24,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 23,
+     "boxRadius": 99,
+     "squareMedia": 2,
+     "roundedMedia": 1,
+     "mediaRadius": 100,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.27
+     }
+    ],
+    "nav": {
+     "links": 5,
+     "fixed": false,
+     "height": 108,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "manrope variable",
+     "unbounded variable"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 7282,
+    "margins": {
+     "left": 60,
+     "right": 60
+    },
+    "sections": [
+     {
+      "sel": "section.hero",
+      "tag": "section",
+      "top": 0,
+      "height": 900,
+      "words": 47,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "КАТЯ",
+       "size": 190,
+       "tag": "h1"
+      },
+      "left": 60,
+      "right": 66,
+      "textLeft": 60,
+      "textRight": 66,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#services.services.section",
+      "tag": "section",
+      "top": 964,
+      "height": 1034,
+      "words": 149,
+      "media": 0,
+      "middle": 60,
+      "heading": {
+       "text": "Ваша идея.",
+       "size": 72,
+       "tag": "h2"
+      },
+      "left": 60,
+      "right": 41,
+      "textLeft": 60,
+      "textRight": 60,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.section-top",
+      "tag": "div",
+      "top": 2108,
+      "height": 153,
+      "words": 12,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 1042,
+      "right": 60,
+      "textLeft": 1042,
+      "textRight": 60,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.projects",
+      "tag": "div",
+      "top": 2341,
+      "height": 1028,
+      "words": 114,
+      "media": 1,
+      "middle": 83,
+      "heading": {
+       "text": "Ближе",
+       "size": 63,
+       "tag": "h3"
+      },
+      "left": 52,
+      "right": 66,
+      "textLeft": 52,
+      "textRight": 66,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.legacy-banner.section",
+      "tag": "section",
+      "top": 3509,
+      "height": 321,
+      "words": 34,
+      "media": 0,
+      "middle": 214,
+      "heading": {
+       "text": "Ваш код видел жизнь?",
+       "size": 46,
+       "tag": "h2"
+      },
+      "left": 53,
+      "right": 97,
+      "textLeft": 187,
+      "textRight": 97,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#process.process.section",
+      "tag": "section",
+      "top": 3830,
+      "height": 1278,
+      "words": 141,
+      "media": 0,
+      "middle": 107,
+      "heading": {
+       "text": "От «есть идея»",
+       "size": 72,
+       "tag": "h2"
+      },
+      "left": 60,
+      "right": 60,
+      "textLeft": 60,
+      "textRight": 60,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "section#ecosystem.ecosystem.section",
+      "tag": "section",
+      "top": 5108,
+      "height": 901,
+      "words": 46,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Не один стек.",
+       "size": 72,
+       "tag": "h2"
+      },
+      "left": 52,
+      "right": 60,
+      "textLeft": 52,
+      "textRight": 60,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#contact.contact.section",
+      "tag": "section",
+      "top": 6008,
+      "height": 793,
+      "words": 35,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "ЕСТЬ ИДЕЯ?",
+       "size": 120,
+       "tag": "h2"
+      },
+      "left": 60,
+      "right": 53,
+      "textLeft": 60,
+      "textRight": 94,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.footer",
+      "tag": "footer",
+      "top": 6802,
+      "height": 481,
+      "words": 32,
+      "media": 0,
+      "middle": 431,
+      "heading": {
+       "text": "КАТЯ & ИЛЬЯ",
+       "size": 177,
+       "tag": "div"
+      },
+      "left": 60,
+      "right": 60,
+      "textLeft": 60,
+      "textRight": -29,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "КАТЯ и ИЛЬЯ",
+      "size": 190,
+      "top": 358,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 60,
+      "n": 15
+     },
+     {
+      "x": 74,
+      "n": 3
+     },
+     {
+      "x": 187,
+      "n": 2
+     },
+     {
+      "x": 126,
+      "n": 1
+     },
+     {
+      "x": 157,
+      "n": 1
+     },
+     {
+      "x": 248,
+      "n": 1
+     },
+     {
+      "x": 427,
+      "n": 1
+     },
+     {
+      "x": 622,
+      "n": 1
+     },
+     {
+      "x": 709,
+      "n": 1
+     },
+     {
+      "x": 801,
+      "n": 1
+     },
+     {
+      "x": 876,
+      "n": 1
+     },
+     {
+      "x": 932,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 29,
+    "bodySize": 15,
+    "stage": false,
+    "explains": false,
+    "slivers": [
+     {
+      "text": "КАТЯ & ИЛЬЯ",
+      "px": 29,
+      "side": "right"
+     }
+    ],
+    "voidShare": 0.04,
+    "voidBox": {
+     "x": 0,
+     "y": 120,
+     "w": 60,
+     "h": 780
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 7,
+   "filled": [
+    0.32,
+    1,
+    1,
+    0.81,
+    0.39,
+    1,
+    1
+   ],
+   "motion": {
+    "elements": 13,
+    "css": 1,
+    "transitions": 0,
+    "scripted": 12,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 6850,
+     "screens": 6.7,
+     "words": 554,
+     "img": 3,
+     "video": 0,
+     "canvas": 0,
+     "svg": 48,
+     "sections": 7,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 3,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "ampersand.webp",
+      "ampersand.webp",
+      "bloom.webp"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "КАТЯ и ИЛЬЯ",
+     "words": 3,
+     "chars": 11,
+     "lines": 1,
+     "size": 101.4,
+     "vw": 13.2,
+     "font": "Unbounded Variable",
+     "weight": 900,
+     "tracking": -0.06,
+     "leading": 0.86,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.91,
+     "top": 419,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "КАТЯ и ИЛЬЯ",
+     "words": 3,
+     "lines": 1,
+     "size": 101.4,
+     "font": "Unbounded Variable"
+    },
+    "headings": [
+     {
+      "text": "к&и",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.09,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.07,
+      "top": 32,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "КАТЯ и ИЛЬЯ",
+      "words": 3,
+      "chars": 11,
+      "lines": 1,
+      "size": 101.4,
+      "vw": 13.2,
+      "font": "Unbounded Variable",
+      "weight": 900,
+      "tracking": -0.06,
+      "leading": 0.86,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.91,
+      "top": 419,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "24ч",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 64,
+      "vw": 8.3,
+      "font": "Unbounded Variable",
+      "weight": 850,
+      "tracking": -0.07,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.17,
+      "top": 788,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "Ваша идея. Наш следующий релиз.",
+      "words": 5,
+      "chars": 31,
+      "lines": 2,
+      "size": 38.4,
+      "vw": 5,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.045,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.53,
+      "top": 1208,
+      "mixedFonts": [
+       "Manrope Variable",
+       "Manrope Variable italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Давайте сделаем.",
+      "words": 2,
+      "chars": 16,
+      "lines": 2,
+      "size": 40,
+      "vw": 5.2,
+      "font": "Manrope Variable",
+      "weight": 800,
+      "tracking": -0.05,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.34,
+      "top": 1583,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "</>",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 30,
+      "vw": 3.9,
+      "font": "Manrope Variable",
+      "weight": 750,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.13,
+      "top": 1750,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Меньше слов. Больше дела.",
+      "words": 4,
+      "chars": 25,
+      "lines": 2,
+      "size": 38.4,
+      "vw": 5,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.045,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.32,
+      "top": 2126,
+      "mixedFonts": [
+       "Manrope Variable",
+       "Manrope Variable italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Ближе к себе.",
+      "words": 3,
+      "chars": 13,
+      "lines": 2,
+      "size": 33.8,
+      "vw": 4.4,
+      "font": "Georgia",
+      "weight": 400,
+      "tracking": -0.06,
+      "leading": 0.96,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.18,
+      "top": 2751,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "ОРБИТА",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 34,
+      "vw": 4.4,
+      "font": "Manrope Variable",
+      "weight": 700,
+      "tracking": -0.05,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.24,
+      "top": 2980,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "BLOOM",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 34,
+      "vw": 4.4,
+      "font": "Manrope Variable",
+      "weight": 700,
+      "tracking": -0.05,
+      "leading": 1.2,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.32,
+      "top": 3285,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Ваш код видел жизнь? Дадим ему новую.",
+      "words": 7,
+      "chars": 37,
+      "lines": 3,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.045,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.36,
+      "top": 3586,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "От «есть идея» до «мы в эфире».",
+      "words": 7,
+      "chars": 31,
+      "lines": 2,
+      "size": 38.4,
+      "vw": 5,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.045,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.38,
+      "top": 3923,
+      "mixedFonts": [
+       "Manrope Variable",
+       "Manrope Variable italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "&",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 90,
+      "vw": 11.7,
+      "font": "Unbounded Variable",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.13,
+      "top": 4501,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Не один стек. Ваше решение.",
+      "words": 5,
+      "chars": 27,
+      "lines": 2,
+      "size": 38.4,
+      "vw": 5,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.045,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.34,
+      "top": 5167,
+      "mixedFonts": [
+       "Manrope Variable",
+       "Manrope Variable italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Astro React Python TypeScript Go AI API 1C Telegram PostgreSQL PHP n8n Docker Битрикс24 Ваш API Redis",
+      "words": 17,
+      "chars": 101,
+      "lines": 9,
+      "size": 26.9,
+      "vw": 3.5,
+      "font": "Manrope Variable",
+      "weight": 650,
+      "tracking": -0.05,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 5338,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "ЕСТЬ ИДЕЯ? МЫ НА СВЯЗИ.",
+      "words": 5,
+      "chars": 23,
+      "lines": 2,
+      "size": 63,
+      "vw": 8.2,
+      "font": "Unbounded Variable",
+      "weight": 900,
+      "tracking": -0.055,
+      "leading": 1.05,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 6003,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "к&и",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 40,
+      "vw": 5.2,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.09,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.08,
+      "top": 6512,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "КАТЯ & ИЛЬЯ",
+      "words": 3,
+      "chars": 11,
+      "lines": 1,
+      "size": 94.5,
+      "vw": 12.3,
+      "font": "Unbounded Variable",
+      "weight": 900,
+      "tracking": -0.065,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 6682,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 18,
+     "maxLines": 9,
+     "over2Lines": 2,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 3,
+     "mixedFontHeadings": 4
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Manrope Variable",
+       "share": 0.98,
+       "mono": false
+      },
+      {
+       "family": "Unbounded Variable",
+       "share": 0.01,
+       "mono": false
+      },
+      {
+       "family": "Georgia",
+       "share": 0,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      27,
+      28,
+      30,
+      32,
+      34,
+      38,
+      40,
+      63,
+      64,
+      90,
+      95,
+      101
+     ],
+     "sizeCount": 31,
+     "notLoaded": [],
+     "body": {
+      "font": "Manrope Variable",
+      "size": 15,
+      "leading": 1.65,
+      "weight": 500,
+      "tracking": 0,
+      "contrast": 12
+     },
+     "measureChars": 41,
+     "max": {
+      "size": 101.4,
+      "vw": 13.2,
+      "font": "Unbounded Variable",
+      "text": "КАТЯ"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.02,
+     "centerShare": 0.05,
+     "smallText": 37
+    },
+    "eyebrows": [
+     {
+      "text": "ДВА ЧЕЛОВЕКА.ОДНА КОМАНДА.",
+      "above": "КАТЯ и ИЛЬЯ",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 10,
+      "top": 344
+     },
+     {
+      "text": "ИЗ «А ЧТО, ЕСЛИ»В «УЖЕ РАБОТАЕТ»",
+      "above": "Давайте сделаем.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 11,
+      "top": 1425
+     },
+     {
+      "text": "</работает>",
+      "above": "</>",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 1682
+     },
+     {
+      "text": "Рефакторинг",
+      "above": "Меньше слов. Больше дела.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": true,
+      "size": 11,
+      "top": 2068
+     },
+     {
+      "text": "Концепт · AI",
+      "above": "ОРБИТА",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": true,
+      "size": 10,
+      "top": 2944
+     },
+     {
+      "text": "Концепт · Web",
+      "above": "BLOOM",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": true,
+      "size": 10,
+      "top": 3254
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 11,
+      "top": 4098
+     },
+     {
+      "text": "02",
+      "size": 11,
+      "top": 4252
+     },
+     {
+      "text": "03",
+      "size": 11,
+      "top": 4325
+     },
+     {
+      "text": "04",
+      "size": 11,
+      "top": 4398
+     },
+     {
+      "text": "05",
+      "size": 11,
+      "top": 4471
+     },
+     {
+      "text": "06",
+      "size": 11,
+      "top": 4544
+     },
+     {
+      "text": "07",
+      "size": 11,
+      "top": 4617
+     }
+    ],
+    "color": {
+     "bodyBg": "#dceeff",
+     "bodyBgHsl": {
+      "h": 209,
+      "s": 1,
+      "l": 0.93
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#55db9c",
+       "top": 1088,
+       "hsl": {
+        "h": 152,
+        "s": 0.65,
+        "l": 0.6
+       }
+      },
+      {
+       "color": "#e9ccff",
+       "top": 2016,
+       "hsl": {
+        "h": 274,
+        "s": 1,
+        "l": 0.9
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 2320,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#f6eee9",
+       "top": 2355,
+       "hsl": {
+        "h": 23,
+        "s": 0.42,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#000000",
+       "top": 3455,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+       }
+      },
+      {
+       "color": "#dceeff",
+       "top": 3813,
+       "hsl": {
+        "h": 209,
+        "s": 1,
+        "l": 0.93
+       }
+      },
+      {
+       "color": "#4da2ff",
+       "top": 5778,
+       "hsl": {
+        "h": 211,
+        "s": 1,
+        "l": 0.65
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#000000",
+       "share": 0.83
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.17
+      },
+      {
+       "color": "#dceeff",
+       "share": 0
+      },
+      {
+       "color": "#55db9c",
+       "share": 0
+      },
+      {
+       "color": "#5c4ade",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#000000",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 0
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 5,
+     "inHero": 3,
+     "radius": "pill",
+     "height": 54,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Перейти к содержимому",
+      "Обсудить проект",
+      "Давайте сделаем"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 18,
+     "hairlineSamples": [
+      "details.service 345px",
+      "details.service 345px",
+      "details.service 345px",
+      "details.service 345px",
+      "div.art-window-bar 288px"
+     ],
+     "outlinedBoxes": 19,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 18,
+     "boxRadius": 99,
+     "squareMedia": 2,
+     "roundedMedia": 1,
+     "mediaRadius": 100,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.13
+     }
+    ],
+    "nav": {
+     "links": 5,
+     "fixed": false,
+     "height": 108,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "manrope variable",
+     "unbounded variable"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 6850,
+    "margins": {
+     "left": 32,
+     "right": 32
+    },
+    "sections": [
+     {
+      "sel": "section.hero",
+      "tag": "section",
+      "top": 0,
+      "height": 1024,
+      "words": 47,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "КАТЯ",
+       "size": 101,
+       "tag": "h1"
+      },
+      "left": 32,
+      "right": 35,
+      "textLeft": 32,
+      "textRight": 35,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#services.services.section",
+      "tag": "section",
+      "top": 1088,
+      "height": 928,
+      "words": 143,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Давайте",
+       "size": 40,
+       "tag": "b"
+      },
+      "left": 32,
+      "right": 13,
+      "textLeft": 32,
+      "textRight": 32,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#work.work.section",
+      "tag": "section",
+      "top": 2016,
+      "height": 1439,
+      "words": 130,
+      "media": 1,
+      "middle": 15,
+      "heading": {
+       "text": "Меньше слов.",
+       "size": 38,
+       "tag": "h2"
+      },
+      "left": 23,
+      "right": 33,
+      "textLeft": 23,
+      "textRight": 33,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.legacy-banner.section",
+      "tag": "section",
+      "top": 3455,
+      "height": 358,
+      "words": 34,
+      "media": 0,
+      "middle": 78,
+      "heading": {
+       "text": "Ваш код видел жизнь?",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 24,
+      "right": 34,
+      "textLeft": 154,
+      "textRight": 34,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#process.process.section",
+      "tag": "section",
+      "top": 3813,
+      "height": 1244,
+      "words": 141,
+      "media": 0,
+      "middle": 44,
+      "heading": {
+       "text": "От «есть идея»",
+       "size": 38,
+       "tag": "h2"
+      },
+      "left": 32,
+      "right": 32,
+      "textLeft": 32,
+      "textRight": 32,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": true
+     },
+     {
+      "sel": "section#ecosystem.ecosystem.section",
+      "tag": "section",
+      "top": 5057,
+      "height": 721,
+      "words": 46,
+      "media": 0,
+      "middle": 50,
+      "heading": {
+       "text": "Не один стек.",
+       "size": 38,
+       "tag": "h2"
+      },
+      "left": 0,
+      "right": 0,
+      "textLeft": -85,
+      "textRight": -65,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#contact.contact.section",
+      "tag": "section",
+      "top": 5778,
+      "height": 673,
+      "words": 35,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "ЕСТЬ ИДЕЯ?",
+       "size": 63,
+       "tag": "h2"
+      },
+      "left": 32,
+      "right": 25,
+      "textLeft": 32,
+      "textRight": 66,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.footer",
+      "tag": "footer",
+      "top": 6452,
+      "height": 398,
+      "words": 32,
+      "media": 0,
+      "middle": 123,
+      "heading": {
+       "text": "КАТЯ & ИЛЬЯ",
+       "size": 94,
+       "tag": "div"
+      },
+      "left": 32,
+      "right": 32,
+      "textLeft": 32,
+      "textRight": -15,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "КАТЯ и ИЛЬЯ",
+      "size": 101,
+      "top": 419,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 32,
+      "n": 15
+     },
+     {
+      "x": 46,
+      "n": 3
+     },
+     {
+      "x": 154,
+      "n": 2
+     },
+     {
+      "x": 84,
+      "n": 1
+     },
+     {
+      "x": 98,
+      "n": 1
+     },
+     {
+      "x": 132,
+      "n": 1
+     },
+     {
+      "x": 300,
+      "n": 1
+     },
+     {
+      "x": 331,
+      "n": 1
+     },
+     {
+      "x": 378,
+      "n": 1
+     },
+     {
+      "x": 425,
+      "n": 1
+     },
+     {
+      "x": 470,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 28,
+    "bodySize": 15,
+    "stage": false,
+    "explains": false,
+    "slivers": [
+     {
+      "text": "КАТЯ & ИЛЬЯ",
+      "px": 15,
+      "side": "right"
+     }
+    ],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 10,
+   "filled": [
+    0.36,
+    0.99,
+    1,
+    1,
+    0.97,
+    0.59,
+    0.42,
+    0.76,
+    1,
+    1
+   ],
+   "motion": {
+    "elements": 13,
+    "css": 1,
+    "transitions": 0,
+    "scripted": 12,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 7858,
+     "screens": 9.3,
+     "words": 546,
+     "img": 3,
+     "video": 0,
+     "canvas": 0,
+     "svg": 48,
+     "sections": 7,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 0,
+     "uiAbuse": false,
+     "realPictures": 3,
+     "videoCount": 0,
+     "uiPictures": 0,
+     "pictureSamples": [
+      "ampersand.webp",
+      "ampersand.webp",
+      "bloom.webp"
+     ],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "КАТЯ и ИЛЬЯ",
+     "words": 3,
+     "chars": 11,
+     "lines": 3,
+     "size": 85.8,
+     "vw": 22,
+     "font": "Unbounded Variable",
+     "weight": 900,
+     "tracking": -0.065,
+     "leading": 0.96,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.88,
+     "top": 235,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "КАТЯ и ИЛЬЯ",
+     "words": 3,
+     "lines": 3,
+     "size": 85.8,
+     "font": "Unbounded Variable"
+    },
+    "headings": [
+     {
+      "text": "к&и",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.09,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.12,
+      "top": 25,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "КАТЯ и ИЛЬЯ",
+      "words": 3,
+      "chars": 11,
+      "lines": 3,
+      "size": 85.8,
+      "vw": 22,
+      "font": "Unbounded Variable",
+      "weight": 900,
+      "tracking": -0.065,
+      "leading": 0.96,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.88,
+      "top": 235,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "24ч",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 39,
+      "vw": 10,
+      "font": "Unbounded Variable",
+      "weight": 850,
+      "tracking": -0.07,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.21,
+      "top": 633,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "Ваша идея. Наш следующий релиз.",
+      "words": 5,
+      "chars": 31,
+      "lines": 2,
+      "size": 31.2,
+      "vw": 8,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.045,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 973,
+      "mixedFonts": [
+       "Manrope Variable",
+       "Manrope Variable italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Создаём с нуля.",
+      "words": 3,
+      "chars": 15,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Manrope Variable",
+      "weight": 750,
+      "tracking": -0.045,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 1177,
+      "tag": "summary",
+      "kind": "heading"
+     },
+     {
+      "text": "Автоматизируем.",
+      "words": 1,
+      "chars": 15,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Manrope Variable",
+      "weight": 750,
+      "tracking": -0.045,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 1434,
+      "tag": "summary",
+      "kind": "heading"
+     },
+     {
+      "text": "Соединяем.",
+      "words": 1,
+      "chars": 10,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Manrope Variable",
+      "weight": 750,
+      "tracking": -0.045,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 1514,
+      "tag": "summary",
+      "kind": "heading"
+     },
+     {
+      "text": "Оживляем legacy.",
+      "words": 2,
+      "chars": 16,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Manrope Variable",
+      "weight": 750,
+      "tracking": -0.045,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 1594,
+      "tag": "summary",
+      "kind": "heading"
+     },
+     {
+      "text": "Давайте сделаем.",
+      "words": 2,
+      "chars": 16,
+      "lines": 2,
+      "size": 43,
+      "vw": 11,
+      "font": "Manrope Variable",
+      "weight": 800,
+      "tracking": -0.05,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.68,
+      "top": 1831,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "</>",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 30,
+      "vw": 7.7,
+      "font": "Manrope Variable",
+      "weight": 750,
+      "tracking": 0,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.25,
+      "top": 2024,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Меньше слов. Больше дела.",
+      "words": 4,
+      "chars": 25,
+      "lines": 2,
+      "size": 31.2,
+      "vw": 8,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.045,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 2244,
+      "mixedFonts": [
+       "Manrope Variable",
+       "Manrope Variable italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "bloom®",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Manrope Variable",
+      "weight": 700,
+      "tracking": -0.08,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.2,
+      "top": 2563,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "Ближе к себе.",
+      "words": 3,
+      "chars": 13,
+      "lines": 2,
+      "size": 46,
+      "vw": 11.8,
+      "font": "Georgia",
+      "weight": 400,
+      "tracking": -0.06,
+      "leading": 0.96,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.35,
+      "top": 2899,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "BLOOM",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Manrope Variable",
+      "weight": 700,
+      "tracking": -0.05,
+      "leading": 1.2,
+      "upper": true,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.59,
+      "top": 3435,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "орбита",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Manrope Variable",
+      "weight": 700,
+      "tracking": -0.07,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.15,
+      "top": 3608,
+      "tag": "b",
+      "kind": "heading"
+     },
+     {
+      "text": "ОРБИТА",
+      "words": 1,
+      "chars": 6,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Manrope Variable",
+      "weight": 700,
+      "tracking": -0.05,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.43,
+      "top": 4026,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Ваш код видел жизнь? Дадим ему новую.",
+      "words": 7,
+      "chars": 37,
+      "lines": 3,
+      "size": 27,
+      "vw": 6.9,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.045,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.67,
+      "top": 4180,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "От «есть идея» до «мы в эфире».",
+      "words": 7,
+      "chars": 31,
+      "lines": 2,
+      "size": 31.2,
+      "vw": 8,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.045,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 4573,
+      "mixedFonts": [
+       "Manrope Variable",
+       "Manrope Variable italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "&",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 90,
+      "vw": 23.1,
+      "font": "Unbounded Variable",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.25,
+      "top": 5715,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "Не один стек. Ваше решение.",
+      "words": 5,
+      "chars": 27,
+      "lines": 2,
+      "size": 31.2,
+      "vw": 8,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.045,
+      "leading": 1.06,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 6324,
+      "mixedFonts": [
+       "Manrope Variable",
+       "Manrope Variable italic"
+      ],
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Astro React Python TypeScript Go AI API 1C Telegram PostgreSQL PHP n8n Docker Битрикс24 Ваш API Redis",
+      "words": 17,
+      "chars": 101,
+      "lines": 8,
+      "size": 25,
+      "vw": 6.4,
+      "font": "Manrope Variable",
+      "weight": 650,
+      "tracking": -0.05,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 1,
+      "top": 6542,
+      "tag": "div",
+      "kind": "heading"
+     },
+     {
+      "text": "ЕСТЬ ИДЕЯ? МЫ НА СВЯЗИ.",
+      "words": 5,
+      "chars": 23,
+      "lines": 2,
+      "size": 31.2,
+      "vw": 8,
+      "font": "Unbounded Variable",
+      "weight": 900,
+      "tracking": -0.055,
+      "leading": 1.13,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 7058,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "к&и",
+      "words": 1,
+      "chars": 3,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "Manrope Variable",
+      "weight": 850,
+      "tracking": -0.09,
+      "leading": 1.2,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.41,
+      "top": 7517,
+      "tag": "a",
+      "kind": "heading"
+     },
+     {
+      "text": "КАТЯ & ИЛЬЯ",
+      "words": 3,
+      "chars": 11,
+      "lines": 1,
+      "size": 46.8,
+      "vw": 12,
+      "font": "Unbounded Variable",
+      "weight": 900,
+      "tracking": -0.065,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.89,
+      "top": 7745,
+      "tag": "div",
+      "kind": "heading"
+     }
+    ],
+    "headingSummary": {
+     "count": 24,
+     "maxLines": 8,
+     "over2Lines": 3,
+     "statements": 0,
+     "centered": 0,
+     "medianWords": 2,
+     "mixedFontHeadings": 4
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Manrope Variable",
+       "share": 0.98,
+       "mono": false
+      },
+      {
+       "family": "Unbounded Variable",
+       "share": 0.01,
+       "mono": false
+      },
+      {
+       "family": "Georgia",
+       "share": 0,
+       "mono": false
+      }
+     ],
+     "familyCount": 3,
+     "sizes": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      24,
+      25,
+      27,
+      28,
+      30,
+      31,
+      32,
+      39,
+      43,
+      46,
+      47,
+      86,
+      90
+     ],
+     "sizeCount": 28,
+     "notLoaded": [],
+     "body": {
+      "font": "Manrope Variable",
+      "size": 14,
+      "leading": 1.6,
+      "weight": 500,
+      "tracking": 0,
+      "contrast": 12
+     },
+     "measureChars": 47,
+     "max": {
+      "size": 90,
+      "vw": 23.1,
+      "font": "Unbounded Variable",
+      "text": "&"
+     },
+     "monoShare": 0,
+     "monoProseShare": 0,
+     "monoFamilies": [],
+     "monoSamples": [],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.02,
+     "centerShare": 0.06,
+     "smallText": 43
+    },
+    "eyebrows": [
+     {
+      "text": "Сайты",
+      "above": "Автоматизируем.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": true,
+      "size": 11,
+      "top": 1371
+     },
+     {
+      "text": "Аудит",
+      "above": "Давайте сделаем.",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": true,
+      "size": 11,
+      "top": 1787
+     },
+     {
+      "text": "</работает>",
+      "above": "</>",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 12,
+      "top": 1929
+     },
+     {
+      "text": "Концепт · Web",
+      "above": "BLOOM",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": true,
+      "size": 10,
+      "top": 3403
+     },
+     {
+      "text": "Концепт · AI",
+      "above": "ОРБИТА",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": true,
+      "size": 10,
+      "top": 3990
+     },
+     {
+      "text": "БОЛЬШИЕ ПРОЕКТЫ НАЧИНАЮТСЯ С «ПРИВЕТ».",
+      "above": "ЕСТЬ ИДЕЯ? МЫ НА СВЯЗИ.",
+      "upper": false,
+      "tracked": true,
+      "mono": false,
+      "pill": false,
+      "size": 7,
+      "top": 6999
+     }
+    ],
+    "numbered": [
+     {
+      "text": "01",
+      "size": 11,
+      "top": 4794
+     },
+     {
+      "text": "02",
+      "size": 11,
+      "top": 4916
+     },
+     {
+      "text": "03",
+      "size": 11,
+      "top": 4981
+     },
+     {
+      "text": "04",
+      "size": 11,
+      "top": 5046
+     },
+     {
+      "text": "05",
+      "size": 11,
+      "top": 5111
+     },
+     {
+      "text": "06",
+      "size": 11,
+      "top": 5176
+     },
+     {
+      "text": "07",
+      "size": 11,
+      "top": 5241
+     }
+    ],
+    "color": {
+     "bodyBg": "#dceeff",
+     "bodyBgHsl": {
+      "h": 209,
+      "s": 1,
+      "l": 0.93
+     },
+     "dark": false,
+     "sectionBgs": [
+      {
+       "color": "#55db9c",
+       "top": 898,
+       "hsl": {
+        "h": 152,
+        "s": 0.65,
+        "l": 0.6
+       }
+      },
+      {
+       "color": "#e9ccff",
+       "top": 2169,
+       "hsl": {
+        "h": 274,
+        "s": 1,
+        "l": 0.9
+       }
+      },
+      {
+       "color": "#ffffff",
+       "top": 2501,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 1
+       }
+      },
+      {
+       "color": "#f6eee9",
+       "top": 2529,
+       "hsl": {
+        "h": 23,
+        "s": 0.42,
+        "l": 0.94
+       }
+      },
+      {
+       "color": "#f7f9fb",
+       "top": 3586,
+       "hsl": {
+        "h": 210,
+        "s": 0.33,
+        "l": 0.98
+       }
+      },
+      {
+       "color": "#000000",
+       "top": 4125,
+       "hsl": {
+        "h": 0,
+        "s": 0,
+        "l": 0
+       }
+      },
+      {
+       "color": "#dceeff",
+       "top": 4498,
+       "hsl": {
+        "h": 209,
+        "s": 1,
+        "l": 0.93
+       }
+      },
+      {
+       "color": "#4da2ff",
+       "top": 6908,
+       "hsl": {
+        "h": 211,
+        "s": 1,
+        "l": 0.65
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#000000",
+       "share": 0.83
+      },
+      {
+       "color": "#ffffff",
+       "share": 0.17
+      },
+      {
+       "color": "#dceeff",
+       "share": 0
+      },
+      {
+       "color": "#55db9c",
+       "share": 0
+      },
+      {
+       "color": "#5c4ade",
+       "share": 0
+      }
+     ],
+     "button": {
+      "bg": "#000000",
+      "hsl": {
+       "h": 0,
+       "s": 0,
+       "l": 0
+      },
+      "fg": "#ffffff"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 5,
+     "inHero": 3,
+     "radius": "pill",
+     "height": 54,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Перейти к содержимому",
+      "Обсудить проект",
+      "Давайте сделаем"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 18,
+     "hairlineSamples": [
+      "details.service 346px",
+      "details.service 346px",
+      "details.service 346px",
+      "details.service 346px",
+      "div.art-window-bar 294px"
+     ],
+     "outlinedBoxes": 5,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 5,
+     "boxRadius": 14,
+     "squareMedia": 2,
+     "roundedMedia": 1,
+     "mediaRadius": 100,
+     "textShadow": 0,
+     "cardRows": []
+    },
+    "heroMedia": [
+     {
+      "type": "img",
+      "ratio": 0.26
+     }
+    ],
+    "nav": {
+     "links": 2,
+     "fixed": false,
+     "height": 90,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "manrope variable",
+     "unbounded variable"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 7858,
+    "margins": {
+     "left": 22,
+     "right": 18
+    },
+    "sections": [
+     {
+      "sel": "section.hero",
+      "tag": "section",
+      "top": 0,
+      "height": 850,
+      "words": 47,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "КАТЯ",
+       "size": 86,
+       "tag": "h1"
+      },
+      "left": 22,
+      "right": 6,
+      "textLeft": 22,
+      "textRight": 22,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#services.services.section",
+      "tag": "section",
+      "top": 898,
+      "height": 1271,
+      "words": 149,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Ваша идея.",
+       "size": 31,
+       "tag": "h2"
+      },
+      "left": 22,
+      "right": 18,
+      "textLeft": 22,
+      "textRight": 35,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.section-top",
+      "tag": "div",
+      "top": 2244,
+      "height": 141,
+      "words": 14,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Больше дела.",
+       "size": 31,
+       "tag": "h2"
+      },
+      "left": 22,
+      "right": 90,
+      "textLeft": 22,
+      "textRight": 90,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.projects",
+      "tag": "div",
+      "top": 2465,
+      "height": 1585,
+      "words": 105,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Ближе",
+       "size": 46,
+       "tag": "h3"
+      },
+      "left": 13,
+      "right": 15,
+      "textLeft": 13,
+      "textRight": 15,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.legacy-banner.section",
+      "tag": "section",
+      "top": 4125,
+      "height": 373,
+      "words": 34,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Ваш код видел жизнь?",
+       "size": 27,
+       "tag": "h2"
+      },
+      "left": 17,
+      "right": 24,
+      "textLeft": 22,
+      "textRight": 24,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.section-top",
+      "tag": "div",
+      "top": 4573,
+      "height": 163,
+      "words": 16,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "до",
+       "size": 31,
+       "tag": "h2"
+      },
+      "left": 22,
+      "right": 133,
+      "textLeft": 22,
+      "textRight": 133,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.process-layout",
+      "tag": "div",
+      "top": 4776,
+      "height": 1178,
+      "words": 93,
+      "media": 0,
+      "middle": 0,
+      "heading": null,
+      "left": 22,
+      "right": 22,
+      "textLeft": 22,
+      "textRight": 34,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "div.guarantee",
+      "tag": "div",
+      "top": 6009,
+      "height": 165,
+      "words": 29,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Запуск — это только начало.",
+       "size": 21,
+       "tag": "h3"
+      },
+      "left": 76,
+      "right": 34,
+      "textLeft": 76,
+      "textRight": 34,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#ecosystem.ecosystem.section",
+      "tag": "section",
+      "top": 6249,
+      "height": 659,
+      "words": 46,
+      "media": 0,
+      "middle": 138,
+      "heading": {
+       "text": "Не один стек.",
+       "size": 31,
+       "tag": "h2"
+      },
+      "left": 0,
+      "right": 0,
+      "textLeft": -196,
+      "textRight": -188,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#contact.contact.section",
+      "tag": "section",
+      "top": 6908,
+      "height": 569,
+      "words": 35,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "ЕСТЬ ИДЕЯ?",
+       "size": 31,
+       "tag": "h2"
+      },
+      "left": 22,
+      "right": 18,
+      "textLeft": 22,
+      "textRight": 37,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.footer",
+      "tag": "footer",
+      "top": 7477,
+      "height": 381,
+      "words": 32,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "КАТЯ & ИЛЬЯ",
+       "size": 47,
+       "tag": "div"
+      },
+      "left": 22,
+      "right": 0,
+      "textLeft": 22,
+      "textRight": -4,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "КАТЯ и ИЛЬЯ",
+      "size": 86,
+      "top": 235,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [
+     {
+      "text": "bloom®",
+      "side": "left",
+      "px": 13
+     },
+     {
+      "text": "100% заботы",
+      "side": "right",
+      "px": 15
+     }
+    ],
+    "edges": [
+     {
+      "x": 22,
+      "n": 15
+     },
+     {
+      "x": 35,
+      "n": 3
+     },
+     {
+      "x": 103,
+      "n": 3
+     },
+     {
+      "x": 46,
+      "n": 1
+     },
+     {
+      "x": 64,
+      "n": 1
+     },
+     {
+      "x": 76,
+      "n": 1
+     },
+     {
+      "x": 245,
+      "n": 1
+     },
+     {
+      "x": 265,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 26,
+    "bodySize": 14,
+    "stage": false,
+    "explains": false,
+    "slivers": [
+     {
+      "text": "КАТЯ & ИЛЬЯ",
+      "px": 4,
+      "side": "right"
+     }
+    ],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 1440,
+   "message": "1 headline(s) wrap past two lines at 1440px: \"Astro React Python TypeScript Go AI API 1C Teleg\" → 7 lines (17 words, 50px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 36px or less."
+  },
+  {
+   "level": "WARN",
+   "id": "mixed-font-headline",
+   "width": 1440,
+   "message": "4 headline(s) switch typeface or to italic mid-line (the \"one italic serif word\" move).",
+   "fix": "Set the whole headline in one face. Emphasis comes from the words.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "7 eyebrow/kicker label(s) above headings: \"ДВА ЧЕЛОВЕКА.ОДНА КОМАНДА.\" above \"КАТЯ и ИЛЬЯ\"; \"ИЗ «А ЧТО, ЕСЛИ»В «УЖЕ РАБОТАЕТ»\" above \"Давайте сделаем.\"; \"Сайты\" (pill) above \"Автоматизируем.\"; \"</работает>\" above \"</>\"; \"Концепт · AI\" (pill) above \"ОРБИТА\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "numbering",
+   "width": 1440,
+   "message": "Decorative index numbers: \"01\", \"02\", \"03\", \"04\", \"05\", \"06\"",
+   "fix": "Remove them. If order truly matters, write it into the words (\"First, …\") or use a real <ol>.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "21 thin rule(s)/divider line(s): details.service 624px | details.service 624px | details.service 624px | details.service 624px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "outlined-box",
+   "width": 1440,
+   "message": "24 boxes drawn with a 1px outline.",
+   "fix": "Define a surface by its fill (one tone step from the page) or leave the content unboxed.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "palette-cream",
+   "width": 1440,
+   "message": "Yellow-cream background (section #f6eee9).",
+   "fix": "Use the drawn palette. If you want warmth, take a low-chroma stone or bone, not a yellow cream.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "31 different font sizes (6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 21, 24, 25, 28, 30, 32, 34, 40, 46, 50, 52, 63, 64, 72, 90, 120, 177, 190).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "body-size",
+   "width": 1440,
+   "message": "Body text is 15px.",
+   "fix": "Body copy 16–20px.",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "few-pictures",
+   "width": 1440,
+   "message": "Only 3 picture(s) on the page (3 photographs, footage or raster images, 0 interface fragments). Drawings in SVG do not count.",
+   "fix": "Find real pictures of the subject's world with scripts/assets.mjs (photographs, archival images, maps, engravings, footage), download them to assets/ and give them room: a hero picture, one per section that has a subject, a full-width band. At least four, usually six to twelve."
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "FAIL",
+   "id": "small-text",
+   "width": 1440,
+   "message": "40 text blocks under 13px.",
+   "fix": "Nothing meant to be read goes below 13px.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "name-only-title",
+   "width": 1440,
+   "message": "The h1 is a bare name (\"КАТЯ и ИЛЬЯ\") and nothing else on the first screen says what this is.",
+   "fix": "Keep the name if it leads, and give the line under it (18px or more) the plain words: what it is, for whom, where or when. In the study of 97 Sites of the Day, first screens that named nothing lost usability and content points.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "one-sided-bleed",
+   "width": 1440,
+   "message": "1 display line(s) start inside the margin but run off the right edge by a few pixels: \"КАТЯ & ИЛЬЯ\" (29px)",
+   "fix": "Fit the line to the content box by measurement (a small fit script, or SVG text with textLength), or bleed it on purpose by a clear amount from the margin. A name sliced by a few pixels on one side reads as a mistake.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "covered-text",
+   "width": 1440,
+   "message": "Large text lies under another element at some scroll position: \"Astro\" (screen 7, 50% hidden); \"PHP\" (screen 7, 25% hidden)",
+   "fix": "Nothing may sit on top of a headline or statement. Move the picture, shorten the pinned run, or raise the text above it (z-index) and give it a ground.",
+   "alsoAt": [
+    768
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "still-page",
+   "width": 1440,
+   "message": "Little motion: 13 element(s) moved while the page loaded and scrolled.",
+   "fix": "Give every section an entrance for its parts (not one fade of the whole block) and add one moving picture: a looping clip or a slow move on a photograph."
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 768,
+   "message": "2 headline(s) wrap past two lines at 768px: \"Ваш код видел жизнь? Дадим ему новую.\" → 3 lines (7 words, 28px); \"Astro React Python TypeScript Go AI API 1C Teleg\" → 9 lines (17 words, 26.9px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 32px or less."
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 390,
+   "message": "3 headline(s) wrap past two lines at 390px: \"КАТЯ и ИЛЬЯ\" → 3 lines (3 words, 85.8px); \"Ваш код видел жизнь? Дадим ему новую.\" → 3 lines (7 words, 27px); \"Astro React Python TypeScript Go AI API 1C Teleg\" → 8 lines (17 words, 25px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
+  },
+  {
+   "level": "FAIL",
+   "id": "body-size",
+   "width": 390,
+   "message": "Body text is 14px (the size most of the running text is set in).",
+   "fix": "Body copy 16–20px. Map small sizes from blueprints onto your body step."
+  },
+  {
+   "level": "WARN",
+   "id": "edge-text",
+   "width": 390,
+   "message": "2 text block(s) sit 12–15px from the phone's edge: \"bloom®\" (13px); \"100% заботы\" (15px)",
+   "fix": "The page margin is 16–20px on a phone; the header and the corner labels sit on it too."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": ".taste-skill/inspect/desktop-fold.jpg",
+   "pages": [
+    ".taste-skill/inspect/desktop-page-01.jpg",
+    ".taste-skill/inspect/desktop-page-02.jpg",
+    ".taste-skill/inspect/desktop-page-03.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": ".taste-skill/inspect/tablet-fold.jpg",
+   "pages": [
+    ".taste-skill/inspect/tablet-page-01.jpg",
+    ".taste-skill/inspect/tablet-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": ".taste-skill/inspect/mobile-fold.jpg",
+   "pages": [
+    ".taste-skill/inspect/mobile-page-01.jpg",
+    ".taste-skill/inspect/mobile-page-02.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

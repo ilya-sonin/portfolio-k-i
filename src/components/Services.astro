@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+const services = [
+ { name:'Создаём с нуля.', title:'От идеи — до продукта.', text:'Лендинги, интернет-магазины, сервисы и личные кабинеты. Проектируем, разрабатываем и запускаем то, чем удобно пользоваться.', tags:['Сайты','Веб-сервисы','SaaS','CRM'], class:'web' },
+ { name:'Автоматизируем.', title:'Рутина? Передайте AI.', text:'AI-консультанты, обработка заявок и поиск по вашим данным. Встраиваем автоматизацию в реальные процессы, чтобы у команды было время на главное. AI ускоряет разработку, а решения и код проверяем сами.', tags:['AI-агенты','Боты','n8n','Базы знаний'], class:'ai' },
+ { name:'Соединяем.', title:'Всё работает вместе.', text:'CRM, 1С, мессенджеры, платежи и ваши приложения. Соединяем сервисы и избавляем вас от ручного переноса данных.', tags:['API','1С','CRM','Мессенджеры'], class:'integrations' },
+ { name:'Оживляем legacy.', title:'Старый проект? Не проблема.', text:'Разбираемся в чужом коде, исправляем ошибки и добавляем возможности. Сохраняем то, что работает: переписывать всё с нуля нужно не всегда.', tags:['Аудит','PHP / CMS','Миграции','Рефакторинг'], class:'legacy' }
+];
+---
+<section id="services" class="services section" aria-labelledby="services-heading">
+  <div class="section-top"><h2 id="services-heading">Ваша идея.<br/>Наш следующий <span class="outlined-word">релиз.</span></h2><p>Подключаемся на любом этапе.<br/>С чистого листа или с того места,<br/>где всё немного запуталось.</p></div>
+  <div class="services-layout">
+    <div class="service-list">{services.map((s,i)=><details class="service" open={i===0} data-service={s.class}><summary><span>{s.name}</span><Icon name="plus"/></summary><div class="service-copy"><p>{s.text}</p><div class="tags">{s.tags.map(tag=><span>{tag}</span>)}</div></div></details>)}</div>
+    <div class="service-art" aria-hidden="true"><span class="art-sticker">ИЗ «А ЧТО, ЕСЛИ»<br/>В «УЖЕ РАБОТАЕТ»</span><div class="art-window"><div class="art-window-bar"><span></span><span></span><span></span></div><div class="art-code"><span>&lt;ваша_идея&gt;</span><b>Давайте<br/>сделаем.</b><span>&lt;/работает&gt;</span></div></div><img class="service-amp" src="/images/ampersand.webp" alt="" width="600" height="600" loading="lazy"/><span class="object-sprite object-star"></span><span class="art-code-sticker">&lt;/&gt;</span></div>
+  </div>
+</section>

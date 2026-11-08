@@ -1,0 +1,22 @@
+---
+import Icon from './Icon.astro';
+const steps = [
+ ['Расскажите идею','Идеальное ТЗ не нужно. Обсудим вашу задачу, бизнес и то, что должно измениться.','Нужен сайт и бот для записи клиентов. С чего начнём?','С вашей идеи. Остальное разложим по полочкам.'],
+ ['Разберёмся в деталях','Посмотрим материалы, требования и существующие системы. Найдём решение под вашу ситуацию.','Есть старый сайт и база клиентов. Их можно сохранить?','Да. Сначала изучим, что уже работает.'],
+ ['Согласуем план','Зафиксируем объём, этапы, сроки и стоимость. Будет понятно, что именно вы получаете.','Хочу понимать, что будет готово на каждом этапе.','Покажем план и договоримся о контрольных точках.'],
+ ['Первый концепт — за 24 часа','После согласования стартовых условий покажем интерактивный концепт в рамках выбранного объёма.','Уже можно посмотреть, как это будет работать?','Да! Вот первый прототип. Давайте попробуем вместе.'],
+ ['Разрабатываем открыто','Тестовый стенд, промежуточные результаты и согласования. Вы видите, как движется проект.','А можно чуть изменить сценарий записи?','Обсудим влияние на объём и обновим план.'],
+ ['Проверяем вместе','Проверим сценарии, мобильную версию и интеграции. Исправим ошибки перед запуском.','На телефоне тоже всё проверим?','Обязательно. Пройдём путь вашего клиента целиком.'],
+ ['Запускаем. И остаёмся рядом.','Развернём продукт, передадим доступы и документацию. За ошибки в согласованном ТЗ отвечаем и после запуска.','Всё работает. Что дальше?','Вы развиваете бизнес. Мы остаёмся на связи.']
+];
+---
+<section id="process" class="process section" aria-labelledby="process-heading">
+  <div class="section-top"><h2 id="process-heading">От «есть идея»<br/>до <span class="launch-word">«мы в эфире».</span></h2><p>Понятный путь. Общий чат.<br/>И первый результат, которого<br/>не придётся ждать неделями.</p></div>
+  <div class="process-layout">
+    <div class="process-steps">{steps.map(([title,description],i)=><button class:list={['step', {active:i===0}]} data-step={i} aria-pressed={i===0} aria-controls="process-demo"><span class="step-number">{String(i+1).padStart(2,'0')}</span><span><b>{title}</b><span class="step-description">{description}</span></span><Icon name="arrow"/></button>)}</div>
+    <div class="process-visual" id="process-demo" aria-live="polite"><div class="message-label"><span class="status-dot"></span> ВАШ ПРОЕКТ · ОБЩИЙ ЧАТ</div><div class="chat-person"><span>Вы</span><div id="client-message">{steps[0][2]}</div></div><div class="chat-team"><span class="chat-avatar">к&и</span><div><span>Катя & Илья</span><p id="team-message">{steps[0][3]}</p></div></div><div class="project-result"><div class="result-heading"><Icon name="code"/><span id="result-title">Всё начинается с сообщения</span><span class="result-dot"></span></div><div class="mini-website"><div class="mini-nav"><b>ваш.продукт</b><span>Идея становится ближе</span></div><div class="mini-content"><b>Сделано<br/>для вас.</b><span class="mini-orb">&</span></div><span class="mini-button">Начать историю <Icon/></span></div><div class="result-footer"><span id="result-state">Знакомимся с задачей</span><span id="result-progress">1 / 7</span></div></div><p class="process-hint">Выберите этап — загляните в процесс.</p></div>
+  </div>
+  <div class="guarantee"><Icon name="check"/><h3>Запуск — это только начало.</h3><p>Ошибки по нашей вине в согласованном ТЗ исправим бесплатно, даже спустя время. Новые функции и изменения сторонних сервисов обсудим отдельно.</p></div>
+</section>
+<noscript><style>.step-description{display:block}.process-hint{display:none}</style></noscript>
+<script define:vars={{steps}}>window.__processSteps = steps;</script>
