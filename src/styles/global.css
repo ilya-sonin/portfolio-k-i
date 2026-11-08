@@ -247,16 +247,7 @@ summary:focus-visible {
 .mobile-nav[hidden] {
   display: none;
 }
-.hero {
-  position: relative;
-  isolation: isolate;
-  min-height: 850px;
-  height: min(100svh, 1100px);
-  padding: 145px var(--gutter) 24px;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
+
 .hero-intro {
   display: flex;
   justify-content: space-between;
@@ -290,41 +281,7 @@ summary:focus-visible {
   border-radius: 50%;
   flex-shrink: 0;
 }
-.hero-name {
-  position: absolute;
-  top: 40%;
-  left: var(--gutter);
-  right: var(--gutter);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--display);
-  font-weight: 900;
-  font-size: clamp(80px, 16.6vw, 300px);
-  line-height: 0.86;
-  letter-spacing: -0.065em;
-  white-space: nowrap;
-  z-index: 1;
-}
-.name-ilya {
-  padding-right: 0.02em;
-}
-.hero-sculpture {
-  position: absolute;
-  width: 44vw;
-  max-width: 770px;
-  top: 16%;
-  left: 28%;
-  z-index: 2;
-  pointer-events: none;
-  perspective: 1000px;
-}
-.hero-sculpture img {
-  width: 100%;
-  height: auto;
-  transform: rotate(-8deg);
-  object-fit: contain;
-}
+
 .hero-sticker {
   position: absolute;
   border: 1.5px solid var(--ink);
@@ -364,15 +321,7 @@ summary:focus-visible {
   width: 34px;
   height: 34px;
 }
-.hero-bottom {
-  margin-top: auto;
-  padding-top: 370px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: relative;
-  z-index: 5;
-}
+
 .hero-description > p {
   font-size: 25px;
   line-height: 1.3;
@@ -581,6 +530,9 @@ summary:focus-visible {
   letter-spacing: -0.05em;
 }
 .service-amp {
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
   width: 68%;
   position: absolute;
   right: -10%;
@@ -1435,16 +1387,7 @@ summary:focus-visible {
   width: 15px;
   height: 15px;
 }
-.footer-name {
-  font-family: var(--display);
-  font-size: 12.3vw;
-  font-weight: 900;
-  letter-spacing: -0.065em;
-  line-height: 1;
-  white-space: nowrap;
-  margin: 85px 0 38px;
-  color: var(--sky);
-}
+
 .footer-bottom {
   display: flex;
   justify-content: space-between;
@@ -1510,20 +1453,6 @@ summary:focus-visible {
   margin-top: 50px;
 }
 @media (min-width: 1700px) {
-  .hero {
-    height: 1000px;
-  }
-  .hero-name {
-    top: 39%;
-  }
-  .hero-sculpture {
-    top: 11%;
-    left: 29%;
-    width: 43vw;
-  }
-  .hero-bottom {
-    padding-top: 460px;
-  }
   .hero-sticker.sticker-mint {
     top: 30%;
   }
@@ -1535,18 +1464,7 @@ summary:focus-visible {
   .desktop-nav a {
     padding: 9px 13px;
   }
-  .hero {
-    min-height: 790px;
-  }
-  .hero-name {
-    top: 41%;
-    font-size: 16.2vw;
-  }
-  .hero-sculpture {
-    top: 25%;
-    width: 47vw;
-    left: 27%;
-  }
+
   .sticker-mint {
     top: 33%;
     left: 18%;
@@ -1554,9 +1472,7 @@ summary:focus-visible {
   .sticker-lilac {
     top: 56%;
   }
-  .hero-bottom {
-    padding-top: 330px;
-  }
+
   .hero-description > p {
     font-size: 23px;
   }
@@ -1580,6 +1496,9 @@ summary:focus-visible {
     padding: 28px 18px;
   }
   .service-amp {
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
     top: 120px;
   }
   .projects {
@@ -1708,12 +1627,7 @@ summary:focus-visible {
     font-size: 18px;
     font-weight: 650;
   }
-  .hero {
-    height: auto;
-    min-height: 850px;
-    padding-top: 115px;
-    padding-bottom: 18px;
-  }
+
   .hero-intro > p {
     font-size: 13px;
     line-height: 1.45;
@@ -1728,30 +1642,7 @@ summary:focus-visible {
     width: 5px;
     height: 5px;
   }
-  .hero-name {
-    top: 238px;
-    left: var(--gutter);
-    right: var(--gutter);
-    font-size: 22vw;
-    line-height: 0.96;
-    display: block;
-    letter-spacing: -0.065em;
-  }
-  .name-katya {
-    display: block;
-    text-align: left;
-  }
-  .name-ilya {
-    display: block;
-    text-align: right;
-    margin-top: 67px;
-  }
-  .hero-sculpture {
-    top: 205px;
-    left: 23%;
-    width: 76vw;
-    max-width: 540px;
-  }
+
   .hero-sticker.sticker-mint {
     top: 207px;
     left: auto;
@@ -1779,11 +1670,7 @@ summary:focus-visible {
     width: 26px;
     height: 26px;
   }
-  .hero-bottom {
-    padding-top: 410px;
-    align-items: start;
-    gap: 10px;
-  }
+
   .hero-description > p {
     font-size: 19px;
     line-height: 1.35;
@@ -1890,6 +1777,9 @@ summary:focus-visible {
     font-size: 9px;
   }
   .service-amp {
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
     width: 65%;
     right: -5%;
     top: 105px;
@@ -2134,11 +2024,7 @@ summary:focus-visible {
   .footer-top > div > a:last-child {
     gap: 10px;
   }
-  .footer-name {
-    font-size: 12vw;
-    margin-top: 60px;
-    margin-bottom: 25px;
-  }
+
   .footer-bottom {
     font-size: 7px;
     gap: 12px;
@@ -2198,9 +2084,7 @@ summary:focus-visible {
   .brand-symbol {
     font-size: 27px;
   }
-  .hero {
-    min-height: 810px;
-  }
+
   .hero-intro > p {
     font-size: 11px;
   }
@@ -2208,16 +2092,7 @@ summary:focus-visible {
     font-size: 7px;
     gap: 4px;
   }
-  .hero-name {
-    top: 242px;
-  }
-  .hero-sculpture {
-    top: 224px;
-    width: 77vw;
-  }
-  .name-ilya {
-    margin-top: 67px;
-  }
+
   .hero-sticker.sticker-lilac {
     top: 423px;
     left: 20px;
@@ -2226,9 +2101,7 @@ summary:focus-visible {
     top: 202px;
     right: 20px;
   }
-  .hero-bottom {
-    padding-top: 370px;
-  }
+
   .hero-description > p {
     font-size: 16px;
   }
@@ -2323,43 +2196,12 @@ summary:focus-visible {
   }
 }
 /* The Cyrillic name has wider glyphs than the reference wordmark. */
-@media (min-width: 761px) {
-  .hero-name {
-    font-size: 14vw;
-    letter-spacing: -0.06em;
-  }
-  .hero-sculpture {
-    left: 29%;
-    width: 42vw;
-  }
-  .hero {
-    min-height: 730px;
-  }
-  .hero-bottom {
-    padding-top: 325px;
-  }
-}
+
 @media (min-width: 761px) and (max-height: 800px) {
-  .hero {
-    height: 100svh;
-    min-height: 650px;
-    padding-top: 125px;
-  }
   .hero-intro > p {
     font-size: 14px;
   }
-  .hero-name {
-    top: 39%;
-    font-size: 13.5vw;
-  }
-  .hero-sculpture {
-    top: 14%;
-    width: 38vw;
-    left: 31%;
-  }
-  .hero-bottom {
-    padding-top: 265px;
-  }
+
   .hero-description > p {
     font-size: 21px;
   }
@@ -2401,12 +2243,7 @@ summary:focus-visible {
   width: 85px;
   height: 85px;
 }
-.object-arrow {
-  background-position: 0 100%;
-  width: 100px;
-  height: 100px;
-  transform: rotate(-10deg);
-}
+
 @media (max-width: 760px) {
   .object-star {
     top: -25px;
@@ -2414,10 +2251,7 @@ summary:focus-visible {
     width: 65px;
     height: 65px;
   }
-  .object-arrow {
-    width: 68px;
-    height: 68px;
-  }
+
   .legacy-banner > div {
     gap: 15px;
   }
@@ -2442,11 +2276,430 @@ summary:focus-visible {
 .hero-description {
   max-width: 540px;
 }
-@media (min-width: 761px) {
-  .hero-name {
-    font-size: 13.2vw;
+
+.generic-project-image {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+.tech-universe {
+  gap: 42px;
+}
+@media (max-width: 760px) {
+  .tech-universe {
+    gap: 30px;
   }
 }
-.generic-project-image{width:100%;aspect-ratio:4/3;object-fit:cover}
-.footer-name{font-size:11.8vw}.tech-universe{gap:42px}
-@media(max-width:760px){.footer-name{font-size:11.3vw}.tech-universe{gap:30px}}
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 780px;
+  height: min(100svh, 1100px);
+  padding: 145px var(--gutter) 24px;
+  overflow: hidden;
+}
+.hero-identity {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 370px;
+  margin: 15px 0 5px;
+}
+.hero-wordmark {
+  width: 100%;
+  max-width: 1400px;
+  display: grid;
+  grid-template-columns: 1fr 0.7fr 1fr;
+  align-items: center;
+  position: relative;
+  background: none;
+  padding: 0;
+  border-radius: 24px;
+  isolation: isolate;
+  line-height: 1;
+  font-family: var(--display);
+  font-weight: 900;
+  letter-spacing: -0.06em;
+  font-size: clamp(140px, 27vw, 430px);
+}
+.wordmark-name {
+  display: grid;
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  align-items: center;
+  justify-items: center;
+}
+.wordmark-name > span {
+  grid-area: 1/1;
+  transition:
+    opacity 0.45s,
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+.wordmark-full {
+  font-family: var(--body);
+  font-size: 0.5em;
+  letter-spacing: -0.055em;
+  opacity: 0;
+  transform: translateY(22px) scale(0.94);
+}
+.wordmark-amp {
+  position: relative;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  width: 150%;
+  margin-left: -25%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.wordmark-amp img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  transform: rotate(-8deg);
+}
+.hero-wordmark.is-revealed .wordmark-short {
+  opacity: 0;
+  transform: translateY(-25px) scale(0.94);
+}
+.hero-wordmark.is-revealed .wordmark-full {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.hero-wordmark.is-revealed .wordmark-amp {
+  transform: scale(0.78) rotate(12deg);
+}
+.identity-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  position: absolute;
+  bottom: 6px;
+}
+.identity-hint svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.4s;
+}
+.hero-identity:has(.is-revealed) .identity-hint svg {
+  transform: rotate(45deg);
+}
+.hint-touch {
+  display: none;
+}
+.hero-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  position: relative;
+  z-index: 5;
+  margin-top: 15px;
+}
+.hero-sticker.sticker-mint {
+  top: 27%;
+  left: 18%;
+  padding: 12px 17px;
+  font-size: 9px;
+}
+.hero-sticker.sticker-lilac {
+  top: 61%;
+  right: 9%;
+  padding: 13px 17px;
+  font-size: 8px;
+}
+.hero-footnote {
+  margin-top: 26px;
+}
+.object-mint {
+  background-position: 0 0;
+  transform: rotate(-10deg);
+  width: 90px;
+  height: 90px;
+}
+.footer-bottom {
+  margin-top: 55px;
+  padding-top: 22px;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+}
+.service-list {
+  align-self: start;
+  overflow-anchor: none;
+}
+.service {
+  overflow: hidden;
+}
+.service-art {
+  align-self: start;
+  position: sticky;
+  top: 100px;
+}
+.service-amp {
+  width: 64%;
+  right: -1%;
+  top: 120px;
+}
+.art-code > b {
+  display: block;
+  min-height: 2em;
+  transform-origin: 0 50%;
+}
+.process-steps {
+  overflow-anchor: none;
+}
+.process-steps.is-enhanced .step-description {
+  display: block;
+  height: 0;
+  opacity: 0;
+  margin-top: 0;
+  overflow: hidden;
+}
+.process-steps.is-enhanced .step.active .step-description {
+  height: auto;
+  opacity: 1;
+  margin-top: 12px;
+}
+.chat-person > div {
+  min-height: 94px;
+  width: min(100%, 320px);
+}
+.chat-team p {
+  min-height: 106px;
+}
+.project-result {
+  transform-origin: 50% 60%;
+}
+.result-heading {
+  min-height: 44px;
+}
+.result-footer {
+  min-height: 30px;
+}
+@media (hover: hover) {
+  .hero-wordmark:hover .wordmark-short {
+    opacity: 0;
+    transform: translateY(-25px) scale(0.94);
+  }
+  .hero-wordmark:hover .wordmark-full {
+    opacity: 1;
+    transform: none;
+  }
+  .hero-wordmark:hover .wordmark-amp {
+    transform: scale(0.78) rotate(12deg);
+  }
+}
+@media (hover: none) {
+  .hint-desktop {
+    display: none;
+  }
+  .hint-touch {
+    display: inline;
+  }
+}
+@media (min-width: 761px) and (max-height: 800px) {
+  .hero {
+    height: auto;
+    min-height: 730px;
+    padding-top: 125px;
+  }
+  .hero-identity {
+    min-height: 330px;
+    margin-top: 0;
+  }
+  .hero-wordmark {
+    font-size: 24vw;
+  }
+  .hero-sticker.sticker-lilac {
+    top: 56%;
+  }
+  .concept-sticker {
+    width: 145px;
+    height: 125px;
+  }
+}
+@media (max-width: 1100px) {
+  .hero {
+    min-height: 760px;
+  }
+  .hero-identity {
+    min-height: 340px;
+  }
+  .service-amp {
+    top: 105px;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    height: auto;
+    min-height: 760px;
+    padding-top: 115px;
+    padding-bottom: 18px;
+  }
+  .hero-identity {
+    min-height: 335px;
+    margin: 0 -3px;
+  }
+  .hero-wordmark {
+    font-size: 29vw;
+    grid-template-columns: 1fr 0.8fr 1fr;
+    line-height: 1.2;
+  }
+  .wordmark-full {
+    font-size: 0.46em;
+    letter-spacing: -0.04em;
+  }
+  .wordmark-amp {
+    width: 155%;
+    margin-left: -27.5%;
+  }
+  .identity-hint {
+    font-size: 9px;
+    bottom: 30px;
+  }
+  .hero-sticker.sticker-mint {
+    top: 205px;
+    left: auto;
+    right: 28px;
+    font-size: 7px;
+    padding: 9px 12px;
+  }
+  .hero-sticker.sticker-lilac {
+    top: 410px;
+    left: 25px;
+    right: auto;
+    font-size: 7px;
+    padding: 10px 12px;
+    transform: rotate(-8deg);
+  }
+  .hero-bottom {
+    gap: 14px;
+    margin-top: 12px;
+    align-items: start;
+  }
+  .hero-description > p {
+    font-size: 19px;
+  }
+  .concept-sticker {
+    width: 110px;
+    height: 110px;
+    margin-top: 5px;
+  }
+  .service-art {
+    position: relative;
+    top: auto;
+    height: 355px;
+  }
+  .service-amp {
+    width: 62%;
+    top: 100px;
+    right: 0;
+  }
+  .object-mint {
+    width: 65px;
+    height: 65px;
+  }
+  .chat-person > div {
+    min-height: 96px;
+  }
+  .chat-team p {
+    min-height: 112px;
+  }
+  .footer-bottom {
+    margin-top: 35px;
+  }
+}
+@media (max-width: 370px) {
+  .hero {
+    min-height: 735px;
+  }
+  .hero-identity {
+    min-height: 320px;
+  }
+  .hero-sticker.sticker-mint {
+    top: 195px;
+    right: 20px;
+  }
+  .hero-sticker.sticker-lilac {
+    top: 400px;
+    left: 20px;
+  }
+  .hero-description > p {
+    font-size: 16px;
+  }
+  .concept-sticker {
+    width: 94px;
+    height: 98px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-name > span,
+  .wordmark-amp {
+    transition: none;
+  }
+  .hero-wordmark.is-revealed .wordmark-short,
+  .hero-wordmark:hover .wordmark-short {
+    transform: none;
+  }
+  .hero-wordmark.is-revealed .wordmark-amp,
+  .hero-wordmark:hover .wordmark-amp {
+    transform: none;
+  }
+}
+.art-code > b {
+  white-space: pre-line;
+}
+.service summary {
+  position: relative;
+  z-index: 1;
+}
+.service-list,
+.process-steps {
+  contain: layout;
+}
+
+.identity-hint {
+  position: static;
+  margin-top: 18px;
+}
+.service summary[aria-expanded="false"] svg {
+  transform: rotate(0);
+}
+.service summary[aria-expanded="true"] svg {
+  transform: rotate(45deg);
+}
+
+.art-code > b {
+  font-size: 40px;
+  line-height: 1.05;
+}
+.service-amp {
+  width: 55%;
+  top: 135px;
+  right: 0;
+}
+@media (max-width: 760px) {
+  .hero-sticker.sticker-lilac {
+    display: none;
+  }
+  .art-code > b {
+    font-size: 36px;
+  }
+  .service-amp {
+    width: 53%;
+    top: 125px;
+  }
+}
+.service summary:focus-visible {
+  outline-offset: -4px;
+  border-radius: 4px;
+}

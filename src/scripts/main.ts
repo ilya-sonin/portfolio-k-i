@@ -36,27 +36,148 @@ document.addEventListener("keydown", (e) => {
 const wide = window.matchMedia("(min-width:761px)");
 wide.addEventListener("change", closeMenu);
 
-const serviceDetails =
-  document.querySelectorAll<HTMLDetailsElement>(".service");
-serviceDetails.forEach((detail) =>
-  detail.addEventListener("toggle", () => {
-    if (!detail.open) return;
-    serviceDetails.forEach((other) => {
-      if (other !== detail) other.open = false;
-    });
-    const art = document.querySelector<HTMLElement>(".service-art");
-    if (art) art.dataset.active = detail.dataset.service;
-    const text = document.querySelector<HTMLElement>(".art-code>b");
-    const titles: Record<string, string> = {
-      web: "Давайте<br>сделаем.",
-      ai: "Рутина?<br>Уже сделано.",
-      integrations: "Всё<br>связано.",
-      legacy: "Снова<br>в строю.",
-    };
-    if (text)
-      text.innerHTML = titles[detail.dataset.service || "web"] || titles.web;
-  }),
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const wordmark = document.querySelector<HTMLButtonElement>(".hero-wordmark");
+function revealNames(reveal: boolean) {
+  wordmark?.classList.toggle("is-revealed", reveal);
+  wordmark?.setAttribute("aria-pressed", String(reveal));
+  wordmark?.setAttribute(
+    "aria-label",
+    reveal ? "Катя и Илья — свернуть имена" : "К&И — раскрыть имена команды",
+  );
+}
+wordmark?.addEventListener("click", () =>
+  revealNames(wordmark.getAttribute("aria-pressed") !== "true"),
 );
+wordmark?.addEventListener("focus", () => {
+  if (wordmark.matches(":focus-visible")) revealNames(true);
+});
+wordmark?.addEventListener("blur", () => revealNames(false));
+wordmark?.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") revealNames(false);
+});
+
+const swaps = new WeakMap<HTMLElement, gsap.core.Timeline>();
+function swapScene(
+  root: HTMLElement | null,
+  selector: string,
+  update: () => void,
+) {
+  if (!root) {
+    update();
+    return;
+  }
+  const elements = root.querySelectorAll(selector);
+  swaps.get(root)?.kill();
+  gsap.set(elements, { clearProps: "opacity,visibility,transform" });
+  if (reducedMotion.matches) {
+    update();
+    return;
+  }
+  const timeline = gsap
+    .timeline()
+    .to(elements, { opacity: 0, y: -8, duration: 0.14, ease: "power2.in" })
+    .call(update)
+    .fromTo(
+      elements,
+      { opacity: 0, y: 12 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.34,
+        stagger: 0.04,
+        ease: "power3.out",
+        clearProps: "opacity,transform",
+      },
+    );
+  swaps.set(root, timeline);
+}
+
+const serviceDetails = Array.from(
+  document.querySelectorAll<HTMLDetailsElement>(".service"),
+);
+const serviceList = document.querySelector<HTMLElement>(".service-list");
+let selectedService: HTMLDetailsElement | null =
+  serviceDetails.find((detail) => detail.open) || null;
+function measureServices() {
+  if (!serviceList) return;
+  let headings = 0,
+    largest = 0;
+  serviceDetails.forEach((detail) => {
+    gsap.killTweensOf(detail);
+    gsap.set(detail, { clearProps: "height" });
+    detail.open = true;
+    headings +=
+      detail.querySelector("summary")!.getBoundingClientRect().height + 1;
+    largest = Math.max(
+      largest,
+      detail.querySelector<HTMLElement>(".service-copy")!.offsetHeight,
+    );
+  });
+  serviceList.style.minHeight = `${Math.ceil(headings + largest + 2)}px`;
+  serviceDetails.forEach((detail) => {
+    detail.open = detail === selectedService;
+    detail
+      .querySelector("summary")
+      ?.setAttribute("aria-expanded", String(detail.open));
+  });
+}
+serviceDetails.forEach((detail) => {
+  const summary = detail.querySelector("summary")!;
+  summary.addEventListener("click", (event) => {
+    event.preventDefault();
+    selectedService = selectedService === detail ? null : detail;
+    serviceDetails.forEach((item) => {
+      const open = item === selectedService;
+      item
+        .querySelector("summary")
+        ?.setAttribute("aria-expanded", String(open));
+      const from = item.getBoundingClientRect().height;
+      gsap.killTweensOf(item);
+      if (reducedMotion.matches) {
+        item.open = open;
+        gsap.set(item, { clearProps: "height" });
+        return;
+      }
+      if (!item.open && !open) return;
+      item.open = true;
+      const target =
+        item.querySelector("summary")!.getBoundingClientRect().height +
+        1 +
+        (open
+          ? item.querySelector<HTMLElement>(".service-copy")!.offsetHeight
+          : 0);
+      gsap.fromTo(
+        item,
+        { height: from },
+        {
+          height: target,
+          duration: 0.4,
+          ease: "power3.inOut",
+          overwrite: true,
+          onComplete: () => {
+            item.open = open;
+            gsap.set(item, { clearProps: "height" });
+          },
+        },
+      );
+    });
+    if (!selectedService) return;
+    const type = selectedService.dataset.service || "web";
+    const art = document.querySelector<HTMLElement>(".service-art");
+    const titles: Record<string, string> = {
+      web: "Давайте\nсделаем.",
+      ai: "Рутина?\nУже нет.",
+      integrations: "Всё\nсвязано.",
+      legacy: "Снова\nв строю.",
+    };
+    swapScene(art, ".art-code>b", () => {
+      if (art) art.dataset.active = type;
+      const text = art?.querySelector(".art-code>b");
+      if (text) text.textContent = titles[type];
+    });
+  });
+});
 
 const states = [
   "Знакомимся с задачей",
@@ -67,38 +188,83 @@ const states = [
   "Проверяем все сценарии",
   "Проект в эфире",
 ];
-const steps = document.querySelectorAll<HTMLButtonElement>(".step");
+const steps = Array.from(document.querySelectorAll<HTMLButtonElement>(".step"));
+const stepList = document.querySelector<HTMLElement>(".process-steps");
+stepList?.classList.add("is-enhanced");
+steps.forEach((step) =>
+  step
+    .querySelector(".step-description")
+    ?.setAttribute("aria-hidden", String(!step.classList.contains("active"))),
+);
+function measureSteps() {
+  if (!stepList) return;
+  const active = steps.find((step) => step.classList.contains("active"));
+  let collapsed = 0,
+    largest = 0;
+  steps.forEach((step) => {
+    const description = step.querySelector<HTMLElement>(".step-description")!;
+    gsap.killTweensOf(description);
+    gsap.set(description, { clearProps: "height,opacity,marginTop" });
+    step.classList.remove("active");
+    collapsed += step.getBoundingClientRect().height;
+    largest = Math.max(largest, description.scrollHeight);
+  });
+  active?.classList.add("active");
+  stepList.style.minHeight = `${Math.ceil(collapsed + largest + 16)}px`;
+}
 steps.forEach((button) =>
   button.addEventListener("click", () => {
-    const index = Number(button.dataset.step);
-    const data = window.__processSteps?.[index];
-    if (!data) return;
-    steps.forEach((step) => {
-      const active = step === button;
+    const index = Number(button.dataset.step),
+      data = window.__processSteps?.[index];
+    if (!data || button.classList.contains("active")) return;
+    const heights = steps.map(
+      (step) =>
+        step
+          .querySelector<HTMLElement>(".step-description")!
+          .getBoundingClientRect().height,
+    );
+    steps.forEach((step, i) => {
+      const active = step === button,
+        description = step.querySelector<HTMLElement>(".step-description")!;
       step.classList.toggle("active", active);
       step.setAttribute("aria-pressed", String(active));
-    });
-    const update = (id: string, text: string) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = text;
-    };
-    update("client-message", data[2]);
-    update("team-message", data[3]);
-    update("result-title", data[0]);
-    update("result-state", states[index]);
-    update("result-progress", `${index + 1} / 7`);
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      description.setAttribute("aria-hidden", String(!active));
+      if (reducedMotion.matches) {
+        gsap.killTweensOf(description);
+        gsap.set(description, { clearProps: "height,opacity,marginTop" });
+        return;
+      }
       gsap.fromTo(
-        ".project-result",
-        { rotationY: -12, scale: 0.96 },
+        description,
+        { height: heights[i], marginTop: heights[i] > 0 ? 12 : 0 },
         {
-          rotationY: 0,
-          scale: 1,
-          duration: 0.5,
-          ease: "power3.out",
+          height: active ? description.scrollHeight : 0,
+          marginTop: active ? 12 : 0,
+          opacity: active ? 1 : 0,
+          duration: 0.4,
+          ease: "power3.inOut",
           overwrite: true,
+          onComplete: () => {
+            gsap.set(description, { clearProps: "height,opacity,marginTop" });
+          },
         },
       );
+    });
+    swapScene(
+      document.querySelector<HTMLElement>(".process-visual"),
+      ".chat-person,.chat-team,.project-result",
+      () => {
+        const update = (id: string, text: string) => {
+          const element = document.getElementById(id);
+          if (element) element.textContent = text;
+        };
+        update("client-message", data[2]);
+        update("team-message", data[3]);
+        update("result-title", data[0]);
+        update("result-state", states[index]);
+        update("result-progress", `${index + 1} / 7`);
+      },
+    );
     document.dispatchEvent(
       new CustomEvent("site:interaction", {
         detail: { event: "process_step", step: index + 1 },
@@ -106,6 +272,22 @@ steps.forEach((button) =>
     );
   }),
 );
+let layoutWidth = 0;
+const observer = new ResizeObserver((entries) => {
+  const width = entries[0]?.contentRect.width || 0;
+  if (Math.abs(layoutWidth - width) < 1) return;
+  layoutWidth = width;
+  measureServices();
+  measureSteps();
+  ScrollTrigger.refresh();
+});
+document.fonts.ready.then(() => {
+  measureServices();
+  measureSteps();
+  const main = document.querySelector("main");
+  if (main) observer.observe(main);
+  ScrollTrigger.refresh();
+});
 
 document
   .querySelectorAll<HTMLButtonElement>(".contact-demo")
@@ -121,36 +303,34 @@ document
       );
     }),
   );
-document
-  .querySelectorAll<HTMLAnchorElement>("[data-track]")
-  .forEach((link) =>
-    link.addEventListener("click", () =>
-      document.dispatchEvent(
-        new CustomEvent("site:interaction", {
-          detail: { event: "project_open", project: link.dataset.track },
-        }),
-      ),
+document.querySelectorAll<HTMLAnchorElement>("[data-track]").forEach((link) =>
+  link.addEventListener("click", () =>
+    document.dispatchEvent(
+      new CustomEvent("site:interaction", {
+        detail: { event: "project_open", project: link.dataset.track },
+      }),
     ),
-  );
+  ),
+);
 
 gsap.registerPlugin(ScrollTrigger);
 const mm = gsap.matchMedia();
 mm.add("(prefers-reduced-motion: no-preference)", () => {
   const hero = document.querySelector(".hero");
   if (hero) {
-    gsap.from(".hero-name>span:not(.visually-hidden)", {
-      y: 65,
-      clipPath: "inset(0 0 100% 0)",
-      duration: 1.15,
-      stagger: 0.12,
-      ease: "power4.out",
-      clearProps: "clipPath",
-    });
-    gsap.from(".hero-sculpture", {
-      scale: 0.72,
-      rotation: -25,
-      duration: 1.4,
+    gsap.from(".wordmark-name", {
+      y: 30,
+      opacity: 0.3,
+      duration: 0.85,
+      stagger: 0.08,
       ease: "power3.out",
+    });
+    gsap.from(".wordmark-amp", {
+      scale: 0.88,
+      rotation: -12,
+      duration: 1.1,
+      ease: "power3.out",
+      clearProps: "transform",
     });
     gsap.from(".hero-sticker", {
       scale: 0.6,
@@ -160,21 +340,8 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
       stagger: 0.15,
       ease: "back.out(1.4)",
     });
-    gsap.to(".hero-sculpture", {
-      yPercent: 34,
-      rotation: 30,
-      scale: 0.8,
-      ease: "none",
-      scrollTrigger: {
-        trigger: hero,
-        start: "top top",
-        end: "bottom top",
-        scrub: 1,
-      },
-    });
-    gsap.to(".hero-name", {
-      yPercent: -18,
-      scale: 0.97,
+    gsap.to(".hero-identity", {
+      yPercent: 12,
       ease: "none",
       scrollTrigger: {
         trigger: hero,
@@ -235,8 +402,8 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
     if (!amp || !fine.matches || !hero) return;
     const rect = hero.getBoundingClientRect();
     gsap.to(amp, {
-      rotationY: ((event.clientX - rect.left) / rect.width - 0.5) * 16,
-      rotationX: ((event.clientY - rect.top) / rect.height - 0.5) * -10,
+      rotationY: ((event.clientX - rect.left) / rect.width - 0.5) * 8,
+      rotationX: ((event.clientY - rect.top) / rect.height - 0.5) * -6,
       duration: 1,
       ease: "power2.out",
       overwrite: "auto",
