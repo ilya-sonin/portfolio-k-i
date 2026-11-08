@@ -43,7 +43,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 // Keep the original content for sizing and accessibility; the two faces are visual only.
 document.querySelectorAll<HTMLElement>(
-  ".button, .text-link, .desktop-nav a, .mobile-nav a, .tile-more",
+  ".button, .text-link, .desktop-nav a, .mobile-nav a, .tile-more, .menu-toggle, .dialog-close, .step b, .service summary > span",
 ).forEach((control, index) => {
   const label = document.createElement("span");
   label.className = "roll-label";
@@ -53,7 +53,10 @@ document.querySelectorAll<HTMLElement>(
     const face = document.createElement("span");
     face.className = `roll-face roll-${side}`;
     face.setAttribute("aria-hidden", "true");
-    for (const child of label.childNodes) face.append(child.cloneNode(true));
+    const content = document.createElement("span");
+    content.className = "roll-content";
+    for (const child of label.childNodes) content.append(child.cloneNode(true));
+    face.append(content);
     control.append(face);
   }
   control.style.setProperty("--roll-accent", ["var(--yellow)", "var(--mint)", "var(--lavender)"][index % 3]);

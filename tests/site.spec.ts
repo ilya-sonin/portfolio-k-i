@@ -7,7 +7,7 @@ test("core customer journey and concept pages", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
   await expect(page.locator("h1")).toContainText("К&И");
-  await page.getByText("Автоматизируем.", { exact: true }).click();
+  await page.locator('[data-service="ai"] summary').click();
   await expect(page.locator('[data-service="ai"]')).toHaveAttribute("open", "");
   await expect(page.locator('[data-service="web"]')).not.toHaveAttribute(
     "open",
@@ -74,7 +74,7 @@ for (const width of [320, 390, 768, 1166, 1440])
       await expect(page.locator("#mobile-nav")).toBeVisible();
       await page
         .locator("#mobile-nav")
-        .getByRole("link", { name: "Работы", exact: true })
+        .getByRole("link", { name: "Портфолио", exact: true })
         .click();
       await expect(page.locator("#mobile-nav")).toBeHidden();
       await expect(
@@ -107,7 +107,7 @@ test("essential content works without JavaScript", async ({ browser }) => {
   const page = await context.newPage();
   await page.goto("http://127.0.0.1:4321/");
   await expect(page.locator("h1")).toBeVisible();
-  await page.getByText("Оживляем legacy.", { exact: true }).click();
+  await page.locator('[data-service="legacy"] summary').click();
   await expect(page.locator('[data-service="legacy"] p')).toBeVisible();
   await expect(page.locator(".project-caption a")).toHaveCount(2);
   await context.close();
