@@ -439,11 +439,20 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
   };
 });
 document.fonts.ready.then(() => ScrollTrigger.refresh());
-const projectRail = document.querySelector<HTMLElement>('#featured-projects');
-document.querySelectorAll<HTMLButtonElement>('[data-slide]').forEach(button => button.addEventListener('click', () => {
-  if (!projectRail) return;
-  const card = projectRail.querySelector<HTMLElement>('.project');
-  if (!card) return;
-  const direction = button.dataset.slide === 'next' ? 1 : -1;
-  projectRail.scrollBy({left: direction * (card.offsetWidth + 24), behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+const projectRail = document.querySelector<HTMLElement>("#featured-projects");
+document.querySelectorAll<HTMLButtonElement>("[data-slide]").forEach(button => button.addEventListener("click", () => {
+ if (!projectRail) return;
+ const cards=Array.from(projectRail.querySelectorAll<HTMLElement>(".project"));
+ if (!cards.length) return;
+ const current=cards.reduce((best,card,index)=>Math.abs(card.offsetLeft-projectRail.offsetLeft-projectRail.scrollLeft)<Math.abs(cards[best].offsetLeft-projectRail.offsetLeft-projectRail.scrollLeft)?index:best,0);
+ const next=(current+(button.dataset.slide === "next" ? 1 : -1)+cards.length)%cards.length;
+ projectRail.scrollTo({left:cards[next].offsetLeft-projectRail.offsetLeft,behavior:reducedMotion.matches ? "instant" : "smooth"});
 }));
+document.querySelectorAll<HTMLButtonElement>("[data-dialog]").forEach(button=>button.addEventListener("click",()=>{
+ const dialog=document.getElementById(button.dataset.dialog || "");
+ if(dialog instanceof HTMLDialogElement) dialog.showModal();
+}));
+document.querySelectorAll<HTMLDialogElement>(".case-dialog").forEach(dialog=>{
+ dialog.querySelector(".dialog-close")?.addEventListener("click",()=>dialog.close());
+ dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+});
