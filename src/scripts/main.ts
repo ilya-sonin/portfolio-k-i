@@ -1,5 +1,8 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 
 declare global {
   interface Window {
@@ -347,9 +350,56 @@ document.querySelectorAll<HTMLAnchorElement>("[data-track]").forEach((link) =>
   ),
 );
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, SplitText);
+let smoothScroll: Lenis | undefined;
+const scrollMotion = gsap.matchMedia();
+scrollMotion.add("(min-width:761px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion: no-preference)", () => {
+  const lenis = new Lenis({
+    lerp: 0.1,
+    anchors: true,
+    syncTouch: false,
+    prevent: (node) => Boolean(node.closest(".case-dialog, #mobile-nav")),
+  });
+  smoothScroll = lenis;
+  if (document.querySelector(".case-dialog[open]")) lenis.stop();
+  lenis.on("scroll", ScrollTrigger.update);
+  const tick = (time: number) => lenis.raf(time * 1000);
+  gsap.ticker.add(tick);
+  gsap.ticker.lagSmoothing(0);
+  return () => {
+    gsap.ticker.remove(tick);
+    lenis.destroy();
+    smoothScroll = undefined;
+  };
+});
 const mm = gsap.matchMedia();
 mm.add("(prefers-reduced-motion: no-preference)", () => {
+  const headings = gsap.utils.toArray<HTMLElement>(
+    ".section-top h2, .legacy-banner h2, .contact h2, .portfolio-page h1",
+  );
+  const splits = headings.map((heading) => {
+    const label = heading.innerText.replace(/\s+/g, " ").trim();
+    heading.classList.add("heading-reveal");
+    return SplitText.create(heading, {
+      type: "lines",
+      linesClass: "heading-line",
+      autoSplit: true,
+      onSplit(self) {
+        heading.setAttribute("aria-label", label);
+        return gsap.from(self.lines, {
+          z: 120,
+          rotationY: -35,
+          y: 35,
+          opacity: 0,
+          duration: 0.95,
+          stagger: 0.14,
+          ease: "back.out(1.05)",
+          scrollTrigger: { trigger: heading, start: "top 86%", once: true },
+          clearProps: "transform,opacity",
+        });
+      },
+    });
+  });
   const hero = document.querySelector(".hero");
   if (hero) {
     gsap.from(".wordmark-name", {
@@ -453,6 +503,8 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
   hero?.addEventListener("pointermove", onMove as EventListener);
   hero?.addEventListener("pointerleave", onLeave);
   return () => {
+    splits.forEach((split) => split.revert());
+    headings.forEach((heading) => heading.classList.remove("heading-reveal"));
     portfolioMotion.revert();
     hero?.removeEventListener("pointermove", onMove as EventListener);
     hero?.removeEventListener("pointerleave", onLeave);
@@ -462,20 +514,21 @@ document.fonts.ready.then(() => ScrollTrigger.refresh());
 const entryMotion = gsap.matchMedia();
 entryMotion.add("(prefers-reduced-motion: no-preference)", () => {
  if (!document.querySelector(".portfolio-page")) return;
- gsap.from(".portfolio-page h1, .portfolio-intro", {y:22,opacity:.35,duration:.7,stagger:.1,ease:"power3.out"});
+ gsap.from(".portfolio-intro", {y:22,opacity:.35,duration:.7,ease:"power3.out"});
  gsap.utils.toArray<HTMLElement>(".portfolio-tile").forEach((tile,index)=>gsap.from(tile,{y:28,opacity:.25,duration:.6,delay:(index%3)*.07,ease:"power3.out",scrollTrigger:{trigger:tile,start:"top 95%",once:true},clearProps:"transform,opacity"}));
 });
 function openProject(id: string) {
  const dialog=document.getElementById(`case-${id}`);
  if(!(dialog instanceof HTMLDialogElement) || dialog.open) return;
  dialog.showModal();
+ smoothScroll?.stop();
  const url=new URL(location.href);url.searchParams.set("project",id);history.replaceState(null,"",url);
  const body=dialog.querySelector<HTMLElement>(".dialog-inner");if(body)body.scrollTop=0;
  if(!reducedMotion.matches) dialog.animate([{opacity:0,transform:"translateY(20px) scale(.97)"},{opacity:1,transform:"translateY(0) scale(1)"}],{duration:320,easing:"cubic-bezier(.16,1,.3,1)"});
 }
 document.querySelectorAll<HTMLButtonElement>("[data-dialog]").forEach(button=>button.addEventListener("click",()=>openProject((button.dataset.dialog || "").replace(/^case-/,""))));
 document.querySelectorAll<HTMLDialogElement>(".case-dialog").forEach(dialog=>{
- dialog.addEventListener("close",()=>{const url=new URL(location.href);url.searchParams.delete("project");history.replaceState(null,"",url);});
+ dialog.addEventListener("close",()=>{smoothScroll?.start();const url=new URL(location.href);url.searchParams.delete("project");history.replaceState(null,"",url);});
  let closing=false;
  const close=()=>{
   if(closing)return;

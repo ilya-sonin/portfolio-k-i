@@ -1,0 +1,9 @@
+# Scroll and heading motion — 2026-11-08
+
+Desktop wheel scrolling now uses pinned Lenis 1.3.27, lerp 0.1, on the existing GSAP ticker. Small screens, coarse pointers and reduced-motion settings retain native scrolling. Native anchors preserve the 110 px scroll padding. Project dialogs stop Lenis and permit native internal scrolling; closing them restarts page scrolling.
+
+GSAP SplitText, already included with GSAP, reveals editorial headings line by line with perspective and a restrained overshoot. It re-splits after font loading or width changes and preserves a whitespace-normalized accessible heading label. Animations clear inline transforms after settling. The reduced-motion media context reverts the split markup. Button rotation takes 580 ms, with opaque, backface-hidden faces instead of a text crossfade.
+
+Verification: `npm run check` (0 errors/warnings), `npm run build`, `git diff --check`, Impeccable detector (no findings). Interactive checks used Codex's built-in browser exclusively. Verified desktop wheel scrolling, intermediate and settled heading transforms, anchor position (process top 109.6 px), button keyboard focus and 0.58 s timing, portfolio dialog stop/start, and nested scrolling (dialog scrollTop 362 px while page remained at 178 px). At 390 and 320 px Lenis was absent, headings reflowed and page width stayed within viewport; mobile menu navigation worked. No OS reduced-motion setting was changed; this path was reviewed in code. The old Playwright failures documented in BADGES-AND-BUTTONS.md were not part of this task and the suite was not rerun.
+
+References consulted: Slush's live heading reveal and public scripts; official Lenis README at github.com/darkroomengineering/lenis and GSAP SplitText documentation at gsap.com/docs/v3/Plugins/SplitText, retrieved through Context7.

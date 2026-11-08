@@ -3196,14 +3196,13 @@ html{scrollbar-gutter:stable}html:has(.case-dialog[open]){overflow:hidden}.case-
   pointer-events: none;
   backface-visibility: hidden;
   transform-origin: 50% 50% -18px;
-  transition: transform 400ms cubic-bezier(.16, 1, .3, 1), opacity 200ms;
+  transition: transform 580ms cubic-bezier(.65, 0, .2, 1);
 }
 .roll-front { background: var(--roll-fill); color: var(--roll-ink); }
 .roll-back {
   background: var(--roll-accent);
   color: var(--ink);
-  transform: rotateX(90deg);
-  opacity: 0;
+  transform: rotateX(95deg);
 }
 .button.roll-control {
   --roll-fill: var(--ink);
@@ -3224,19 +3223,19 @@ html{scrollbar-gutter:stable}html:has(.case-dialog[open]){overflow:hidden}.case-
 .text-link.roll-control:hover svg { transform: none; }
 .text-link .roll-back,
 .tile-more .roll-back { background: transparent; }
-.roll-control:focus-visible .roll-front { transform: rotateX(-90deg); opacity: 0; }
-.roll-control:focus-visible .roll-back { transform: rotateX(0); opacity: 1; }
+.roll-control:focus-visible .roll-front { transform: rotateX(-95deg); }
+.roll-control:focus-visible .roll-back { transform: rotateX(0); }
 @media (hover: hover) and (pointer: fine) {
   .roll-control:hover .roll-front,
-  .tile-button:hover .roll-front { transform: rotateX(-90deg); opacity: 0; }
+  .tile-button:hover .roll-front { transform: rotateX(-95deg); }
   .roll-control:hover .roll-back,
-  .tile-button:hover .roll-back { transform: rotateX(0); opacity: 1; }
+  .tile-button:hover .roll-back { transform: rotateX(0); }
 }
 .roll-control:active .roll-face { scale: .96; }
 .tile-button,
 .tile-button:hover { transform: none; }
-.tile-button:focus-visible .roll-front { transform: rotateX(-90deg); opacity: 0; }
-.tile-button:focus-visible .roll-back { transform: none; opacity: 1; }
+.tile-button:focus-visible .roll-front { transform: rotateX(-95deg); }
+.tile-button:focus-visible .roll-back { transform: none; }
 .menu-toggle,
 .dialog-close { transition: background 200ms, rotate 400ms cubic-bezier(.16, 1, .3, 1); }
 .dialog-close:hover,
@@ -3260,6 +3259,22 @@ html{scrollbar-gutter:stable}html:has(.case-dialog[open]){overflow:hidden}.case-
   .menu-toggle { transition: none; }
   .roll-control .roll-face,
   .tile-button .roll-face { transform: none !important; scale: 1 !important; }
+  .roll-control .roll-back { opacity: 0; }
+  .roll-control:focus-visible .roll-front,
+  .tile-button:focus-visible .roll-front { opacity: 0; }
+  .roll-control:focus-visible .roll-back,
+  .tile-button:focus-visible .roll-back { opacity: 1; }
+  @media (hover: hover) and (pointer: fine) {
+    .roll-control:hover .roll-front,
+    .tile-button:hover .roll-front { opacity: 0; }
+    .roll-control:hover .roll-back,
+    .tile-button:hover .roll-back { opacity: 1; }
+  }
   .dialog-close:hover,
   .dialog-close:focus-visible { rotate: none; }
 }
+
+
+html.lenis { scroll-behavior: auto; }
+.heading-reveal { perspective: 1000px; }
+.heading-line { transform-origin: left center; backface-visibility: hidden; }

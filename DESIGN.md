@@ -450,3 +450,7 @@ On phone widths, place the hero actions in one aligned row with 52 px touch targ
 ### Hero badges and controls v0.4
 
 The three hero badges now use CSS 3D depth slices, a 2 px solid black face outline and black outlined sidewalls. Bevel highlights and material shading are limited to these decorative objects, as requested; page surfaces retain flat fills. Hover straightens the badges without continuous animation. CTA and navigation controls roll between front and accent-colored back faces; text actions roll without a filled background. Original labels retain semantics and layout, and duplicate faces are hidden from assistive technology. Reduced motion keeps color/state feedback and removes rolling, scaling and badge movement. No WebGL dependency is required.
+
+### Scroll and typography motion v0.5
+
+Desktop wheel scrolling uses Lenis with lerp 0.1, synchronized with the existing GSAP ticker and ScrollTrigger. Touch scrolling stays native; reduced motion disables smoothing and text entrances. Editorial headings reveal line by line from a rotated perspective over 0.95 s, with 0.14 s between lines. SplitText adapts to font loading and responsive line changes, keeping a readable accessible label. Project dialogs stop page inertia and retain native internal scrolling. Button faces rotate over 580 ms with a deliberate acceleration/deceleration curve; opaque faces replace the earlier crossfade for cleaner lettering. Reduced motion uses an immediate state change.
