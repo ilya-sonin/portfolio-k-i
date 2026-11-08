@@ -37,6 +37,25 @@ const wide = window.matchMedia("(min-width:761px)");
 wide.addEventListener("change", closeMenu);
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+// Keep the original content for sizing and accessibility; the two faces are visual only.
+document.querySelectorAll<HTMLElement>(
+  ".button, .text-link, .desktop-nav a, .mobile-nav a, .tile-more",
+).forEach((control, index) => {
+  const label = document.createElement("span");
+  label.className = "roll-label";
+  label.append(...control.childNodes);
+  control.append(label);
+  for (const side of ["front", "back"]) {
+    const face = document.createElement("span");
+    face.className = `roll-face roll-${side}`;
+    face.setAttribute("aria-hidden", "true");
+    for (const child of label.childNodes) face.append(child.cloneNode(true));
+    control.append(face);
+  }
+  control.style.setProperty("--roll-accent", ["var(--yellow)", "var(--mint)", "var(--lavender)"][index % 3]);
+  control.classList.add("roll-control");
+});
 const wordmark = document.querySelector<HTMLButtonElement>(".hero-wordmark");
 function revealNames(reveal: boolean) {
   wordmark?.classList.toggle("is-revealed", reveal);
@@ -354,6 +373,7 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
       delay: 0.3,
       stagger: 0.15,
       ease: "back.out(1.4)",
+      clearProps: "transform",
     });
     gsap.to(".hero-identity", {
       yPercent: 12,

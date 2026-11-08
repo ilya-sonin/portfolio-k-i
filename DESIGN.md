@@ -446,3 +446,7 @@ Keep the blue ampersand's native square aspect ratio (`height: auto`, `object-fi
 ### Mobile refinement v0.3
 
 On phone widths, place the hero actions in one aligned row with 52 px touch targets; pair the filled primary action with an outlined secondary action. Services use the full content width and keep one disclosure open; reserve only the tallest expanded copy footprint. The illustration is a compact 215–230 px composition. Portfolio previews are straight, equally wide and use intrinsic image proportions. Keep desktop parallax behind a breakpoint-aware media context so it cannot persist after resizing to a phone width.
+
+### Hero badges and controls v0.4
+
+The three hero badges now use CSS 3D depth slices, a 2 px solid black face outline and black outlined sidewalls. Bevel highlights and material shading are limited to these decorative objects, as requested; page surfaces retain flat fills. Hover straightens the badges without continuous animation. CTA and navigation controls roll between front and accent-colored back faces; text actions roll without a filled background. Original labels retain semantics and layout, and duplicate faces are hidden from assistive technology. Reduced motion keeps color/state feedback and removes rolling, scaling and badge movement. No WebGL dependency is required.
