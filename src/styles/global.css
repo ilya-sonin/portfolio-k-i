@@ -3213,48 +3213,33 @@ html{scrollbar-gutter:stable}html:has(.case-dialog[open]){overflow:hidden}.case-
 }
 .button.roll-control { --roll-fill: var(--ink); --roll-ink: var(--paper); }
 .button-light.roll-control,
-.menu-toggle.roll-control,
-.dialog-close.roll-control { --roll-fill: var(--paper); --roll-ink: var(--ink); }
+.menu-toggle.roll-control { --roll-fill: var(--paper); --roll-ink: var(--ink); }
 .roll-control,
 .button.roll-control:hover,
 .desktop-nav a.roll-control:hover,
-.menu-toggle.roll-control:hover,
-.dialog-close.roll-control:hover {
+.menu-toggle.roll-control:hover {
   background: transparent;
   border-color: transparent;
   color: var(--roll-ink);
   transform: none;
 }
 .roll-control svg { transition: none; }
-.text-link.roll-control:hover svg { transform: none; }
-.text-link .roll-back,
-.tile-more .roll-back,
-.step b .roll-back,
-.service summary .roll-back { background: transparent; }
-.step b.roll-control { display: block; }
-.menu-toggle.roll-control,
-.dialog-close.roll-control { justify-content: center; }
+.menu-toggle.roll-control { justify-content: center; }
 .menu-toggle[aria-expanded="true"] svg { rotate: 45deg; }
-.roll-control:focus-visible .roll-front,
-:is(.tile-button, .step, .service summary):focus-visible .roll-front {
+.roll-control:focus-visible .roll-front {
   translate: 0 -2em -6em; rotate: x 85deg; opacity: 0;
 }
-.roll-control:focus-visible .roll-front .roll-content,
-:is(.tile-button, .step, .service summary):focus-visible .roll-front .roll-content { translate: 0 -.75em; }
-.roll-control:focus-visible .roll-back,
-:is(.tile-button, .step, .service summary):focus-visible .roll-back {
+.roll-control:focus-visible .roll-front .roll-content { translate: 0 -.75em; }
+.roll-control:focus-visible .roll-back {
   translate: 0 0 0; rotate: x 0deg; opacity: 1;
   transition: translate .85s var(--roll-ease), rotate .75s var(--roll-ease), opacity .075s ease-in;
 }
 @media (hover: hover) and (pointer: fine) {
-  .roll-control:hover .roll-front,
-  :is(.tile-button, .step, .service summary):hover .roll-front {
+  .roll-control:hover .roll-front {
     translate: 0 -2em -6em; rotate: x 85deg; opacity: 0;
   }
-  .roll-control:hover .roll-front .roll-content,
-  :is(.tile-button, .step, .service summary):hover .roll-front .roll-content { translate: 0 -.75em; }
-  .roll-control:hover .roll-back,
-  :is(.tile-button, .step, .service summary):hover .roll-back {
+  .roll-control:hover .roll-front .roll-content { translate: 0 -.75em; }
+  .roll-control:hover .roll-back {
     translate: 0 0 0; rotate: x 0deg; opacity: 1;
     transition: translate .85s var(--roll-ease), rotate .75s var(--roll-ease), opacity .075s ease-in;
   }
@@ -3262,13 +3247,40 @@ html{scrollbar-gutter:stable}html:has(.case-dialog[open]){overflow:hidden}.case-
 .roll-control:active .roll-face { scale: .955; }
 .tile-button,
 .tile-button:hover { transform: none; }
-.service summary svg,
-.step svg { transition: transform 350ms cubic-bezier(.16, 1, .3, 1); }
-.service summary:focus-visible svg,
-.step:focus-visible svg { transform: rotate(45deg); }
+.text-link,
+.footer a:not(.brand-symbol) {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: .3em;
+  transition: text-decoration-color 180ms ease-out;
+}
+.text-link:focus-visible,
+.footer a:not(.brand-symbol):focus-visible { text-decoration-color: currentColor; }
+.tile-more svg,
+.step svg,
+.service summary svg { transition: transform 200ms ease-out; }
+.tile-button:focus-visible .tile-more svg { transform: translate(3px, -3px); }
+.step:focus-visible svg { transform: translateX(4px); }
+.dialog-close {
+  transition: rotate 200ms ease-out, background-color 200ms ease-out;
+}
+.dialog-close:focus-visible { rotate: 90deg; background: var(--yellow); }
+@media (hover: hover) and (pointer: fine) {
+  .text-link:hover,
+  .footer a:not(.brand-symbol):hover { text-decoration-color: currentColor; }
+  .tile-button:hover .tile-more svg { transform: translate(3px, -3px); }
+  .step:hover svg { transform: translateX(4px); }
+  .service summary:hover svg { translate: 0 -2px; }
+  .dialog-close:hover { rotate: 90deg; background: var(--yellow); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile-more svg,
+  .step svg { transform: none !important; }
+  .service summary svg { translate: none; }
+  .dialog-close { rotate: none !important; }
+}
 @media (max-width: 760px) {
   .hero-sticker.sticker-lilac { transform: perspective(650px) rotateX(-15deg) rotateY(-20deg) rotateZ(-8deg); }
-  .hero-actions > .text-link.roll-control { --roll-fill: var(--sky); }
   .roll-label { width: 100%; justify-content: inherit; }
 }
 @media (prefers-reduced-motion: reduce) {

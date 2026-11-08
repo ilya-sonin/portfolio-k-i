@@ -43,7 +43,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 // Keep the original content for sizing and accessibility; the two faces are visual only.
 document.querySelectorAll<HTMLElement>(
-  ".button, .text-link, .desktop-nav a, .mobile-nav a, .tile-more, .menu-toggle, .dialog-close, .step b, .service summary > span",
+  ".button, .menu-toggle",
 ).forEach((control, index) => {
   const label = document.createElement("span");
   label.className = "roll-label";

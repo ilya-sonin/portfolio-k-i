@@ -454,3 +454,7 @@ The three hero badges now use CSS 3D depth slices, a 2 px solid black face outli
 ### Scroll and typography motion v0.5
 
 Desktop wheel scrolling uses Lenis with lerp 0.1, synchronized with the existing GSAP ticker and ScrollTrigger. Touch scrolling stays native; reduced motion disables smoothing and text entrances. Editorial headings reveal line by line from a rotated perspective over 0.95 s, with 0.14 s between lines. SplitText adapts to font loading and responsive line changes, keeping a readable accessible label. Project dialogs stop page inertia and retain native internal scrolling. Button faces use the Slush elastic curve (14.24% overshoot), 500 px perspective, 750 ms rotation and 850 ms translation. The front travels to `0 -2em -6em` at 85 degrees; the back arrives from `0 2em -6em` at -90 degrees. Opacity changes over 150/75 ms keep the outgoing face from overlapping the incoming label. The hit area remains stationary. Reduced motion uses an immediate state change.
+
+### Control motion refinement v0.6
+
+Reserve the elastic 3D roll for filled CTA pills and the menu control. Text actions, footer links, service headings, process titles and portfolio “Подробнее” stay on one plane: short icon movement and underline feedback. Dialog close uses a small planar rotation. Reduced motion removes these spatial effects.
