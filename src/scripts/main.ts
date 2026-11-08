@@ -332,24 +332,6 @@ gsap.registerPlugin(ScrollTrigger);
 const mm = gsap.matchMedia();
 mm.add("(prefers-reduced-motion: no-preference)", () => {
   const hero = document.querySelector(".hero");
-  const hopCleanups: (()=>void)[] = [];
-  let heroVisible=true;
-  const heroObserver=new IntersectionObserver(entries=>{heroVisible=entries[0]?.isIntersecting ?? false;});
-  if(hero) heroObserver.observe(hero);
-  document.querySelectorAll<HTMLElement>(".hero .badge-sculpture").forEach(badge=>{
-    let waiting: gsap.core.Tween | undefined;
-    let jump: gsap.core.Timeline | undefined;
-    let cancelled=false;
-    const schedule=()=>{if(cancelled)return;waiting=gsap.delayedCall(3+Math.random()*6,()=>{
-      if(document.hidden || !heroVisible){schedule();return;}
-      const height=(wide.matches?22:10)+Math.random()*(wide.matches?14:8);
-      jump=gsap.timeline({onComplete:schedule})
-        .to(badge,{y:-height,rotation:Math.random()*12-6,scaleX:.97,scaleY:1.03,duration:.32,ease:"power2.out"})
-        .to(badge,{y:0,rotation:0,scaleX:1,scaleY:1,duration:.65,ease:"bounce.out"});
-    });};
-    schedule();
-    hopCleanups.push(()=>{cancelled=true;waiting?.kill();jump?.kill();gsap.set(badge,{clearProps:"transform"});});
-  });
   if (hero) {
     gsap.from(".wordmark-name", {
       y: 30,
@@ -451,8 +433,6 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
   hero?.addEventListener("pointermove", onMove as EventListener);
   hero?.addEventListener("pointerleave", onLeave);
   return () => {
-    heroObserver.disconnect();
-    hopCleanups.forEach(cleanup=>cleanup());
     portfolioMotion.revert();
     hero?.removeEventListener("pointermove", onMove as EventListener);
     hero?.removeEventListener("pointerleave", onLeave);
