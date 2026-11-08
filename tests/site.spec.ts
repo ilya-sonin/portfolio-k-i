@@ -18,7 +18,7 @@ test("core customer journey and concept pages", async ({ page }) => {
     "Первый концепт готов",
   );
   await expect(page.locator("#result-progress")).toHaveText("4 / 7");
-  await expect(page.locator(".contact-mocks")).toContainText("hello@example.com");
+  await expect(page.locator(".footer-contacts")).toContainText("hello@example.com");
   await page.locator(".project-caption a").first().click();
   await expect(page.locator("#case-bloom h2")).toHaveText("BLOOM");
   await expect(page.locator("#case-bloom .dialog-details")).toContainText(
