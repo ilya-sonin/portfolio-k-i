@@ -442,3 +442,7 @@ The marquee strip scrolls horizontally on a continuous loop. The 3D ribbons are 
 The primary public brand is **К&И**. Use the compact uppercase Cyrillic monogram in the header, footer, chat, page metadata and hero. The hero reveals «Катя и Илья» on hover, keyboard focus or tap in the same reserved composition; full names do not appear as oversized footer lettering. Retain the existing color and type tokens.
 
 Keep the blue ampersand's native square aspect ratio (`height: auto`, `object-fit: contain`). Use the existing mint sculpture in the legacy interlude. Keep secondary mobile decoration clear of the name-reveal hint. Interactive services and process scenes reserve their largest content height and animate within it; surrounding sections must remain stationary. Reduced-motion users get immediate state changes. Keyboard focus on disclosure headings remains visible inside clipped animation containers.
+
+### Mobile refinement v0.3
+
+On phone widths, place the hero actions in one aligned row with 52 px touch targets; pair the filled primary action with an outlined secondary action. Services use the full content width and keep one disclosure open; reserve only the tallest expanded copy footprint. The illustration is a compact 215–230 px composition. Portfolio previews are straight, equally wide and use intrinsic image proportions. Keep desktop parallax behind a breakpoint-aware media context so it cannot persist after resizing to a phone width.

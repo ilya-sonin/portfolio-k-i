@@ -99,8 +99,27 @@ const serviceDetails = Array.from(
 const serviceList = document.querySelector<HTMLElement>(".service-list");
 let selectedService: HTMLDetailsElement | null =
   serviceDetails.find((detail) => detail.open) || null;
+function updateServiceArt(detail: HTMLDetailsElement) {
+  const type = detail.dataset.service || "web";
+  const art = document.querySelector<HTMLElement>(".service-art");
+  const titles: Record<string, string> = {
+    web: "Давайте\nсделаем.",
+    ai: "Рутина?\nУже нет.",
+    integrations: "Всё\nсвязано.",
+    legacy: "Снова\nв строю.",
+  };
+  swapScene(art, ".art-code>b", () => {
+    if (art) art.dataset.active = type;
+    const text = art?.querySelector(".art-code>b");
+    if (text) text.textContent = titles[type];
+  });
+}
 function measureServices() {
   if (!serviceList) return;
+  if (!wide.matches && !selectedService && serviceDetails.length) {
+    selectedService = serviceDetails[0];
+    updateServiceArt(selectedService);
+  }
   let headings = 0,
     largest = 0;
   serviceDetails.forEach((detail) => {
@@ -120,18 +139,26 @@ function measureServices() {
     detail
       .querySelector("summary")
       ?.setAttribute("aria-expanded", String(detail.open));
+    detail
+      .querySelector("summary")
+      ?.setAttribute("aria-disabled", String(!wide.matches && detail.open));
   });
 }
 serviceDetails.forEach((detail) => {
   const summary = detail.querySelector("summary")!;
   summary.addEventListener("click", (event) => {
     event.preventDefault();
-    selectedService = selectedService === detail ? null : detail;
+    if (!wide.matches && selectedService === detail) return;
+    selectedService =
+      selectedService === detail && wide.matches ? null : detail;
     serviceDetails.forEach((item) => {
       const open = item === selectedService;
       item
         .querySelector("summary")
         ?.setAttribute("aria-expanded", String(open));
+      item
+        .querySelector("summary")
+        ?.setAttribute("aria-disabled", String(!wide.matches && open));
       const from = item.getBoundingClientRect().height;
       gsap.killTweensOf(item);
       if (reducedMotion.matches) {
@@ -163,19 +190,7 @@ serviceDetails.forEach((detail) => {
       );
     });
     if (!selectedService) return;
-    const type = selectedService.dataset.service || "web";
-    const art = document.querySelector<HTMLElement>(".service-art");
-    const titles: Record<string, string> = {
-      web: "Давайте\nсделаем.",
-      ai: "Рутина?\nУже нет.",
-      integrations: "Всё\nсвязано.",
-      legacy: "Снова\nв строю.",
-    };
-    swapScene(art, ".art-code>b", () => {
-      if (art) art.dataset.active = type;
-      const text = art?.querySelector(".art-code>b");
-      if (text) text.textContent = titles[type];
-    });
+    updateServiceArt(selectedService);
   });
 });
 
@@ -363,22 +378,25 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
         scrub: 1.2,
       },
     });
-  gsap.utils.toArray<HTMLElement>(".project").forEach((project, index) => {
-    gsap.fromTo(
-      project,
-      { y: 60, rotation: index ? 2 : -2 },
-      {
-        y: -25,
-        rotation: 0,
-        ease: "none",
-        scrollTrigger: {
-          trigger: project,
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 1.3,
+  const portfolioMotion = gsap.matchMedia();
+  portfolioMotion.add("(min-width:761px)", () => {
+    gsap.utils.toArray<HTMLElement>(".project").forEach((project, index) => {
+      gsap.fromTo(
+        project,
+        { y: 60, rotation: index ? 2 : -2 },
+        {
+          y: -25,
+          rotation: 0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: project,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1.3,
+          },
         },
-      },
-    );
+      );
+    });
   });
   gsap.utils.toArray<HTMLElement>(".tech-line").forEach((row, index) => {
     gsap.fromTo(
@@ -415,6 +433,7 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
   hero?.addEventListener("pointermove", onMove as EventListener);
   hero?.addEventListener("pointerleave", onLeave);
   return () => {
+    portfolioMotion.revert();
     hero?.removeEventListener("pointermove", onMove as EventListener);
     hero?.removeEventListener("pointerleave", onLeave);
   };

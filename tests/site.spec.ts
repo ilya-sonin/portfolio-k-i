@@ -186,3 +186,97 @@ test("K&I reveals names with keyboard and touch without moving layout", async ({
   await expect(mark).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".footer-name")).toHaveCount(0);
 });
+
+for (const width of [320, 390, 414])
+  test(`mobile compositions stay compact and aligned at ${width}px`, async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({
+      viewport: { width, height: 896 },
+      isMobile: true,
+      hasTouch: true,
+    });
+    const page = await context.newPage();
+    await page.goto("http://127.0.0.1:4321");
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(1200);
+    const controls = await page.locator(".hero-actions>a").evaluateAll((els) =>
+      els.map((el) => {
+        const r = el.getBoundingClientRect();
+        return { y: r.y, height: r.height, width: r.width };
+      }),
+    );
+    expect(Math.abs(controls[0].y - controls[1].y)).toBeLessThan(1);
+    expect(controls.every((c) => c.height >= 48)).toBe(true);
+    await expect(page.locator('[data-service="web"] summary')).toHaveAttribute(
+      "aria-disabled",
+      "true",
+    );
+    await page.waitForTimeout(500);
+    await expect(page.locator('[data-service="web"]')).toHaveAttribute(
+      "open",
+      "",
+    );
+    const widths = await page.evaluate(() => ({
+      list: document.querySelector(".service-list")!.clientWidth,
+      layout: document.querySelector(".services-layout")!.clientWidth,
+    }));
+    expect(Math.abs(widths.list - widths.layout)).toBeLessThan(2);
+    for (const category of ["ai", "integrations", "legacy"]) {
+      await page.locator(`[data-service="${category}"] summary`).tap();
+      await page.waitForTimeout(550);
+      const remaining = await page.locator(".service-list").evaluate((el) => {
+        const bottom = Math.max(
+          ...Array.from(el.children).map(
+            (child) => child.getBoundingClientRect().bottom,
+          ),
+        );
+        return el.getBoundingClientRect().bottom - bottom;
+      });
+      expect(remaining).toBeLessThan(90);
+    }
+    const previews = await page.locator(".project-preview").evaluateAll((els) =>
+      els.map((el) => ({
+        height: el.getBoundingClientRect().height,
+        width: el.getBoundingClientRect().width,
+        transform: getComputedStyle(el).transform,
+      })),
+    );
+    expect(
+      previews.every((p) => p.height < 420 && p.transform === "none"),
+    ).toBe(true);
+    expect(Math.abs(previews[0].width - previews[1].width)).toBeLessThan(1);
+    await page.getByRole("link", { name: "Посмотреть концепт BLOOM" }).tap();
+    await expect(page.locator("h1")).toHaveText("BLOOM");
+    await context.close();
+  });
+
+test("desktop collapse returns to a complete mobile service and portfolio layout", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator('[data-service="legacy"] summary').click();
+  await page.waitForTimeout(500);
+  await page.locator('[data-service="legacy"] summary').click();
+  await expect(page.locator(".service[open]")).toHaveCount(0);
+  await page.locator("#work").scrollIntoViewIfNeeded();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForTimeout(600);
+  await expect(page.locator('[data-service="web"]')).toHaveAttribute(
+    "open",
+    "",
+  );
+  await expect(page.locator('[data-service="web"] summary')).toHaveAttribute(
+    "aria-disabled",
+    "true",
+  );
+  await expect(page.locator(".art-code>b")).toHaveText("Давайте\nсделаем.");
+  expect(
+    await page
+      .locator(".project")
+      .first()
+      .evaluate((el) => getComputedStyle(el).transform),
+  ).toBe("none");
+});
