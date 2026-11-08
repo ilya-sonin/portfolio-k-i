@@ -5,6 +5,7 @@ import '../styles/global.css';
 import Icon from './Icon.astro';
 interface Props { title?: string; description?: string; }
 const { title = 'К&И — создаём, улучшаем, автоматизируем.', description = 'Независимая команда разработки. Сайты, веб-сервисы, AI-автоматизация, интеграции и модернизация существующих систем.' } = Astro.props;
+const homeAnchor = (id: string) => Astro.url.pathname === '/' ? `#${id}` : `/#${id}`;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 ---
 <!doctype html>
@@ -13,8 +14,8 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
 <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'Organization',name:'К&И',description,...(Astro.site ? {url:Astro.site.href} : {})})}/>
 </head>
 <body><a class="skip-link" href="#main">Перейти к содержимому</a>
-<header class="header"><a class="brand" href="/" aria-label="К&И — главная"><span class="brand-symbol">К&И</span><span class="brand-descriptor">независимая<br/>digital-команда</span></a><nav class="desktop-nav" aria-label="Основная навигация"><a href="/#services">Что делаем</a><a href="/#work">Работы</a><a href="/#process">Как работаем</a></nav><a class="button nav-cta" href="/#contact">Обсудить проект <Icon/></a><button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav"><Icon name="plus"/></button><nav id="mobile-nav" class="mobile-nav" aria-label="Мобильная навигация" hidden><a href="/#services">Что делаем</a><a href="/#work">Работы</a><a href="/#process">Как работаем</a><a href="/#contact">Обсудить проект</a></nav></header>
+<header class="header"><a class="brand" href="/" aria-label="К&И — главная"><span class="brand-symbol">К&И</span><span class="brand-descriptor">независимая<br/>digital-команда</span></a><nav class="desktop-nav" aria-label="Основная навигация"><a href={homeAnchor("services")}>Что делаем</a><a href="/portfolio/">Портфолио</a><a href={homeAnchor("process")}>Как работаем</a></nav><a class="button nav-cta" href={homeAnchor("contact")}>Обсудить проект <Icon/></a><button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-nav"><Icon name="plus"/></button><nav id="mobile-nav" class="mobile-nav" aria-label="Мобильная навигация" hidden><a href={homeAnchor("services")}>Что делаем</a><a href="/portfolio/">Портфолио</a><a href={homeAnchor("process")}>Как работаем</a><a href={homeAnchor("contact")}>Обсудить проект</a></nav></header>
 <slot/>
-<footer class="footer"><div class="footer-top"><a class="brand-symbol" href="/">К&И</a><p>Два человека.<br/>Много возможностей.<span class="footer-experience">В разработке с 2017 года.</span></p><div><a href="/#services">Что делаем</a><a href="/#work">Наши работы</a><a href="/#contact">Обсудить проект <Icon/></a></div></div><div class="footer-bottom"><span>© 2026 К&И</span><span>Сделано с головой. И с удовольствием.</span><a href="#main">Наверх ↑</a></div></footer>
+<footer class="footer"><div class="footer-top"><a class="brand-symbol" href="/">К&И</a><p>Два человека.<br/>Много возможностей.<span class="footer-experience">В разработке с 2017 года.</span></p><div><a href={homeAnchor("services")}>Что делаем</a><a href="/portfolio/">Портфолио</a><a href={homeAnchor("contact")}>Обсудить проект <Icon/></a></div></div><div class="footer-bottom"><span>© 2026 К&И</span><span>Сделано с головой. И с удовольствием.</span><a href="#main">Наверх ↑</a></div></footer>
 <script>import '../scripts/main';</script>
 </body></html>

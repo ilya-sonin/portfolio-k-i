@@ -439,3 +439,11 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
   };
 });
 document.fonts.ready.then(() => ScrollTrigger.refresh());
+const projectRail = document.querySelector<HTMLElement>('#featured-projects');
+document.querySelectorAll<HTMLButtonElement>('[data-slide]').forEach(button => button.addEventListener('click', () => {
+  if (!projectRail) return;
+  const card = projectRail.querySelector<HTMLElement>('.project');
+  if (!card) return;
+  const direction = button.dataset.slide === 'next' ? 1 : -1;
+  projectRail.scrollBy({left: direction * (card.offsetWidth + 24), behavior: reducedMotion.matches ? 'instant' : 'smooth'});
+}));

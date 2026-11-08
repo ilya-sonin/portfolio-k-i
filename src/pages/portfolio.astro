@@ -1,0 +1,7 @@
+---
+import {getCollection} from 'astro:content';
+import Layout from '../components/Layout.astro';
+import Icon from '../components/Icon.astro';
+const projects=(await getCollection('projects')).sort((a,b)=>a.data.order-b.data.order);
+---
+<Layout title="Портфолио — К&И" description="Проекты и концепты команды К&И"><main id="main" class="portfolio-page section"><a class="text-link" href="/">← На главную</a><h1>Идеи становятся<br/><span>продуктами.</span></h1><p class="portfolio-intro">Сайты, сервисы и автоматизация. Здесь собраны демонстрационные концепты — место для наших будущих совместных историй.</p><div class="portfolio-list">{projects.map(({id,data:p})=><article class="portfolio-entry"><a href={`/projects/${id}/`} class="portfolio-image"><img src={p.image || '/images/social-preview.webp'} alt={`Концепт ${p.title}`} loading="lazy"/></a><div><span class="concept">{p.concept?'Концепт':'Проект'} · {p.category}</span><h2>{p.title}</h2><p>{p.subtitle}</p><dl><dt>Задача</dt><dd>{p.task}</dd><dt>Что сделано</dt><dd>{p.solution}</dd></dl><div class="tags">{p.stack.map(t=><span>{t}</span>)}</div><a class="text-link" href={`/projects/${id}/`}>Подробнее о проекте <Icon/></a></div></article>)}</div></main></Layout>

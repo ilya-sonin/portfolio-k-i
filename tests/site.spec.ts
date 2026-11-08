@@ -18,10 +18,7 @@ test("core customer journey and concept pages", async ({ page }) => {
     "Первый концепт готов",
   );
   await expect(page.locator("#result-progress")).toHaveText("4 / 7");
-  await page.getByRole("button", { name: "Написать в Telegram" }).click();
-  await expect(page.locator("#contact-note")).toContainText(
-    "Telegram: контакт пока не указан",
-  );
+  await expect(page.locator(".contact-mocks")).toContainText("hello@example.com");
   await page.locator(".project-caption a").first().click();
   await expect(page.locator("h1")).toHaveText("BLOOM");
   await expect(page.locator(".case-details")).toContainText(
