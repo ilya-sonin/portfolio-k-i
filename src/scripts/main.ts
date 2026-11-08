@@ -439,20 +439,28 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
   };
 });
 document.fonts.ready.then(() => ScrollTrigger.refresh());
-const projectRail = document.querySelector<HTMLElement>("#featured-projects");
-document.querySelectorAll<HTMLButtonElement>("[data-slide]").forEach(button => button.addEventListener("click", () => {
- if (!projectRail) return;
- const cards=Array.from(projectRail.querySelectorAll<HTMLElement>(".project"));
- if (!cards.length) return;
- const current=cards.reduce((best,card,index)=>Math.abs(card.offsetLeft-projectRail.offsetLeft-projectRail.scrollLeft)<Math.abs(cards[best].offsetLeft-projectRail.offsetLeft-projectRail.scrollLeft)?index:best,0);
- const next=(current+(button.dataset.slide === "next" ? 1 : -1)+cards.length)%cards.length;
- projectRail.scrollTo({left:cards[next].offsetLeft-projectRail.offsetLeft,behavior:reducedMotion.matches ? "instant" : "smooth"});
-}));
+const entryMotion = gsap.matchMedia();
+entryMotion.add("(prefers-reduced-motion: no-preference)", () => {
+ if (!document.querySelector(".portfolio-page")) return;
+ gsap.from(".portfolio-page h1, .portfolio-intro", {y:22,opacity:.35,duration:.7,stagger:.1,ease:"power3.out"});
+ gsap.utils.toArray<HTMLElement>(".portfolio-tile").forEach((tile,index)=>gsap.from(tile,{y:28,opacity:.25,duration:.6,delay:(index%3)*.07,ease:"power3.out",scrollTrigger:{trigger:tile,start:"top 95%",once:true},clearProps:"transform,opacity"}));
+});
 document.querySelectorAll<HTMLButtonElement>("[data-dialog]").forEach(button=>button.addEventListener("click",()=>{
  const dialog=document.getElementById(button.dataset.dialog || "");
- if(dialog instanceof HTMLDialogElement) dialog.showModal();
+ if(!(dialog instanceof HTMLDialogElement) || dialog.open) return;
+ dialog.showModal();
+ const body=dialog.querySelector<HTMLElement>(".dialog-inner");if(body)body.scrollTop=0;
+ if(!reducedMotion.matches) dialog.animate([{opacity:0,transform:"translateY(20px) scale(.97)"},{opacity:1,transform:"translateY(0) scale(1)"}],{duration:320,easing:"cubic-bezier(.16,1,.3,1)"});
 }));
 document.querySelectorAll<HTMLDialogElement>(".case-dialog").forEach(dialog=>{
- dialog.querySelector(".dialog-close")?.addEventListener("click",()=>dialog.close());
- dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+ let closing=false;
+ const close=()=>{
+  if(closing)return;
+  if(reducedMotion.matches){dialog.close();return;}
+  closing=true;
+  dialog.animate([{opacity:1,transform:"translateY(0) scale(1)"},{opacity:0,transform:"translateY(12px) scale(.98)"}],{duration:180,easing:"ease-in"}).finished.then(()=>{dialog.close();closing=false;});
+ };
+ dialog.querySelector(".dialog-close")?.addEventListener("click",close);
+ dialog.addEventListener("cancel",event=>{event.preventDefault();close();});
+ dialog.addEventListener("click",event=>{if(event.target===dialog)close();});
 });

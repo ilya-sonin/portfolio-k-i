@@ -5,9 +5,8 @@ const projects = (await getCollection('projects')).sort((a,b) => a.data.order - 
 ---
 <section class="work section" id="work" aria-labelledby="work-heading">
   <div class="section-top"><h2 id="work-heading">Меньше слов.<br/><span>Больше дела.</span></h2><p>Так могут выглядеть ваши продукты.<br/>Пока — концепты. Скоро — ваши истории.</p></div>
-  <div class="portfolio-controls"><p>Избранные проекты · 05</p><div><button type="button" data-slide="prev" aria-label="Предыдущий проект">←</button><button type="button" data-slide="next" aria-label="Следующий проект">→</button></div></div>
   <div class="projects" id="featured-projects">
-    {projects.map(({id, data: project}) => <article class:list={['project', `project-${id}`]}>
+    {projects.slice(0,2).map(({id, data: project}) => <article class:list={['project', `project-${id}`]}>
       <a class="project-preview tilt" href={`/projects/${id}/`} aria-label={`Посмотреть концепт ${project.title}`} data-track={`project-${id}`}>
         <div class="browser-bar"><span class="browser-dots"><i></i><i></i><i></i></span><span>{id === 'bloom' ? 'bloom.store' : id === 'orbit' ? 'app.orbita.team' : project.title}</span><Icon name="plus"/></div>
         {id === 'bloom' ? <div class="bloom-ui">
