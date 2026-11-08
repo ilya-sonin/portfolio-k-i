@@ -7,7 +7,7 @@ const projects = (await getCollection('projects')).sort((a,b) => a.data.order - 
   <div class="section-top"><h2 id="work-heading">Меньше слов.<br/><span>Больше дела.</span></h2><p>Так могут выглядеть ваши продукты.<br/>Пока — концепты. Скоро — ваши истории.</p></div>
   <div class="projects" id="featured-projects">
     {projects.slice(0,2).map(({id, data: project}) => <article class:list={['project', `project-${id}`]}>
-      <a class="project-preview tilt" href={`/projects/${id}/`} aria-label={`Посмотреть концепт ${project.title}`} data-track={`project-${id}`}>
+      <a class="project-preview tilt" href={`/portfolio/?project=${id}`} aria-label={`Посмотреть концепт ${project.title}`} data-track={`project-${id}`}>
         <div class="browser-bar"><span class="browser-dots"><i></i><i></i><i></i></span><span>{id === 'bloom' ? 'bloom.store' : id === 'orbit' ? 'app.orbita.team' : project.title}</span><Icon name="plus"/></div>
         {id === 'bloom' ? <div class="bloom-ui">
           <div class="bloom-nav"><b>bloom®</b><span>Уход, который чувствует.</span><span>Корзина (0)</span></div>
@@ -21,7 +21,7 @@ const projects = (await getCollection('projects')).sort((a,b) => a.data.order - 
         </div> : <img class="generic-project-image" src={project.image || '/images/brand-board.webp'} alt={`Визуальное направление ${project.title}`} loading="lazy" width="1000" height="750"/>}
         <span class="project-open"><Icon/></span>
       </a>
-      <div class="project-caption"><div><span class="concept">{project.concept ? 'Концепт' : 'Проект'} · {project.category}</span><h3><a href={`/projects/${id}/`}>{project.title}<Icon/></a></h3><p>{project.subtitle}</p></div><span class="project-stack">{project.stack.slice(0,3).join(' / ')}</span></div>
+      <div class="project-caption"><div><span class="concept">{project.concept ? 'Концепт' : 'Проект'} · {project.category}</span><h3><a href={`/portfolio/?project=${id}`}>{project.title}<Icon/></a></h3><p>{project.subtitle}</p></div><span class="project-stack">{project.stack.slice(0,3).join(' / ')}</span></div>
     </article>)}
   </div>
   <a class="button all-projects" href="/portfolio/">Все проекты <Icon/></a>

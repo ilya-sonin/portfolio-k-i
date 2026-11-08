@@ -445,14 +445,17 @@ entryMotion.add("(prefers-reduced-motion: no-preference)", () => {
  gsap.from(".portfolio-page h1, .portfolio-intro", {y:22,opacity:.35,duration:.7,stagger:.1,ease:"power3.out"});
  gsap.utils.toArray<HTMLElement>(".portfolio-tile").forEach((tile,index)=>gsap.from(tile,{y:28,opacity:.25,duration:.6,delay:(index%3)*.07,ease:"power3.out",scrollTrigger:{trigger:tile,start:"top 95%",once:true},clearProps:"transform,opacity"}));
 });
-document.querySelectorAll<HTMLButtonElement>("[data-dialog]").forEach(button=>button.addEventListener("click",()=>{
- const dialog=document.getElementById(button.dataset.dialog || "");
+function openProject(id: string) {
+ const dialog=document.getElementById(`case-${id}`);
  if(!(dialog instanceof HTMLDialogElement) || dialog.open) return;
  dialog.showModal();
+ const url=new URL(location.href);url.searchParams.set("project",id);history.replaceState(null,"",url);
  const body=dialog.querySelector<HTMLElement>(".dialog-inner");if(body)body.scrollTop=0;
  if(!reducedMotion.matches) dialog.animate([{opacity:0,transform:"translateY(20px) scale(.97)"},{opacity:1,transform:"translateY(0) scale(1)"}],{duration:320,easing:"cubic-bezier(.16,1,.3,1)"});
-}));
+}
+document.querySelectorAll<HTMLButtonElement>("[data-dialog]").forEach(button=>button.addEventListener("click",()=>openProject((button.dataset.dialog || "").replace(/^case-/,""))));
 document.querySelectorAll<HTMLDialogElement>(".case-dialog").forEach(dialog=>{
+ dialog.addEventListener("close",()=>{const url=new URL(location.href);url.searchParams.delete("project");history.replaceState(null,"",url);});
  let closing=false;
  const close=()=>{
   if(closing)return;
@@ -464,3 +467,6 @@ document.querySelectorAll<HTMLDialogElement>(".case-dialog").forEach(dialog=>{
  dialog.addEventListener("cancel",event=>{event.preventDefault();close();});
  dialog.addEventListener("click",event=>{if(event.target===dialog)close();});
 });
+
+const requestedProject=new URL(location.href).searchParams.get("project");
+if(requestedProject) openProject(requestedProject);

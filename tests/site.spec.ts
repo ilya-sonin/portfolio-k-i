@@ -20,8 +20,8 @@ test("core customer journey and concept pages", async ({ page }) => {
   await expect(page.locator("#result-progress")).toHaveText("4 / 7");
   await expect(page.locator(".contact-mocks")).toContainText("hello@example.com");
   await page.locator(".project-caption a").first().click();
-  await expect(page.locator("h1")).toHaveText("BLOOM");
-  await expect(page.locator(".case-details")).toContainText(
+  await expect(page.locator("#case-bloom h2")).toHaveText("BLOOM");
+  await expect(page.locator("#case-bloom .dialog-details")).toContainText(
     "Демонстрационный интерфейс",
   );
   expect(errors).toEqual([]);
@@ -244,7 +244,7 @@ for (const width of [320, 390, 414])
     ).toBe(true);
     expect(Math.abs(previews[0].width - previews[1].width)).toBeLessThan(1);
     await page.getByRole("link", { name: "Посмотреть концепт BLOOM" }).tap();
-    await expect(page.locator("h1")).toHaveText("BLOOM");
+    await expect(page.locator("#case-bloom h2")).toHaveText("BLOOM");
     await context.close();
   });
 

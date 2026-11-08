@@ -1,0 +1,4 @@
+import {test,expect} from '@playwright/test';
+for(const width of [390,1440]) test(`home project opens portfolio popup at ${width}`,async({page})=>{
+ await page.setViewportSize({width,height:900});await page.goto('/');await page.locator('.project-caption a').first().click();await expect(page).toHaveURL(/\/portfolio\/\?project=bloom/);await expect(page.locator('#case-bloom')).toBeVisible();await page.reload();await expect(page.locator('#case-bloom')).toBeVisible();await page.keyboard.press('Escape');await expect(page.locator('#case-bloom')).not.toBeVisible();await expect(page).toHaveURL(/\/portfolio\/$/);await page.getByRole('button',{name:'Подробнее о проекте ОРБИТА'}).click();await expect(page.locator('#case-orbit')).toBeVisible();await expect(page.locator('a[href*="/projects/"]')).toHaveCount(0);
+});
