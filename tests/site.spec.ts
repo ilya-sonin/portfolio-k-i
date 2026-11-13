@@ -171,7 +171,7 @@ test("hero reveals names first, then turns them into team photos", async ({
   await expect(photoK).toHaveCSS("opacity", "0");
 
   await mark.hover();
-  await page.waitForTimeout(800);
+  await page.waitForTimeout(600);
   await expect(page.locator(".wordmark-full").first()).toHaveCSS("opacity", "1");
   await expect(photoK).toHaveCSS("opacity", "0");
 
@@ -199,7 +199,7 @@ test("K&I reveals names with keyboard and touch without moving layout", async ({
   const before = await page.locator(".hero-bottom").boundingBox();
   await mark.click();
   await expect(mark).toHaveAttribute("aria-pressed", "true");
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(600);
   expect(
     await page
       .locator(".wordmark-full")

@@ -63,7 +63,7 @@ document.querySelectorAll<HTMLElement>(
   control.classList.add("roll-control");
 });
 const wordmark = document.querySelector<HTMLButtonElement>(".hero-wordmark");
-const PHOTO_DELAY = 2000;
+const PHOTO_DELAY = 800;
 let photoTimer: number | undefined;
 function clearPhotoTimer() {
   window.clearTimeout(photoTimer);

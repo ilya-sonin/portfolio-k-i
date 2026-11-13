@@ -2389,8 +2389,9 @@ summary:focus-visible {
   position: absolute;
   top: 50%;
   z-index: 3;
-  width: 33%;
-  aspect-ratio: 4 / 3;
+  height: 74%;
+  width: auto;
+  aspect-ratio: 9 / 16;
   border: 2px solid var(--ink);
   border-radius: 20px;
   background: #c7c7c2;
@@ -2605,7 +2606,8 @@ summary:focus-visible {
     margin-left: -27.5%;
   }
   .wordmark-photo {
-    width: 38%;
+    height: 100%;
+    width: auto;
     border-radius: 12px;
   }
   .wordmark-photo-k {
