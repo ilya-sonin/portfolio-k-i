@@ -2353,7 +2353,20 @@ summary:focus-visible {
   font-size: 0.5em;
   letter-spacing: -0.055em;
   opacity: 0;
-  transform: translateY(22px) scale(0.94);
+  transform: none;
+  transition: opacity 0.18s;
+}
+.wordmark-full > span {
+  display: inline-block;
+}
+.wordmark-full > span:nth-child(2) {
+  --i: 1;
+}
+.wordmark-full > span:nth-child(3) {
+  --i: 2;
+}
+.wordmark-full > span:nth-child(4) {
+  --i: 3;
 }
 .wordmark-amp {
   position: relative;
@@ -2384,6 +2397,30 @@ summary:focus-visible {
 .hero-wordmark.is-revealed .wordmark-amp {
   transform: scale(0.78) rotate(12deg);
 }
+.hero-wordmark.is-revealed .wordmark-full > span {
+  animation: name-hop 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+@keyframes name-hop {
+  0% {
+    opacity: 0;
+    transform: translateY(0.55em) scale(0.82);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(-0.18em) scale(1.04);
+  }
+  68% {
+    transform: translateY(0.05em) scale(0.98);
+  }
+  85% {
+    transform: translateY(-0.05em) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
 /* Grey mock for the team portraits; swap the background for real images. */
 .wordmark-photo {
   position: absolute;
@@ -2397,7 +2434,7 @@ summary:focus-visible {
   background: #c7c7c2;
   opacity: 0;
   pointer-events: none;
-  transform: translate(-50%, -50%) translateY(26px) rotate(-5deg) scale(0.94);
+  transform: translate(-50%, -50%) translateY(46px) rotate(-6deg) scale(0.9);
   transition:
     opacity 0.45s linear 0.08s,
     transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
@@ -2407,7 +2444,7 @@ summary:focus-visible {
 }
 .wordmark-photo-i {
   left: 81.5%;
-  transform: translate(-50%, -50%) translateY(26px) rotate(5deg) scale(0.94);
+  transform: translate(-50%, -50%) translateY(46px) rotate(6deg) scale(0.9);
   transition-delay: 0.15s;
 }
 .hero-wordmark.is-photographed .wordmark-name {
@@ -2417,9 +2454,93 @@ summary:focus-visible {
 .hero-wordmark.is-photographed .wordmark-photo {
   opacity: 1;
   transform: translate(-50%, -50%) rotate(-2deg) scale(1);
+  animation: card-hop 0.8s cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
 }
 .hero-wordmark.is-photographed .wordmark-photo-i {
   transform: translate(-50%, -50%) rotate(2deg) scale(1);
+  animation-name: card-hop-i;
+  animation-delay: 140ms;
+}
+.hero-wordmark.is-photographed .wordmark-full > span {
+  animation: name-drop 0.34s cubic-bezier(0.4, 0, 1, 1) both;
+  animation-delay: calc(var(--i, 0) * 25ms);
+}
+@keyframes name-drop {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-0.5em) scale(0.9);
+  }
+}
+@keyframes card-hop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(46px) rotate(-6deg) scale(0.9);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(-14px) rotate(-1deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-2deg) scale(1);
+  }
+}
+@keyframes card-hop-i {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(46px) rotate(6deg) scale(0.9);
+  }
+  62% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translateY(-14px) rotate(1deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(2deg) scale(1);
+  }
+}
+.wordmark-dot {
+  position: absolute;
+  top: 4%;
+  width: 24%;
+  aspect-ratio: 1;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.2);
+}
+.wordmark-photo-k .wordmark-dot {
+  right: 4%;
+  --dx: 150%;
+  background: var(--mint);
+}
+.wordmark-photo-i .wordmark-dot {
+  left: 4%;
+  --dx: -150%;
+  background: var(--lavender);
+}
+.hero-wordmark.is-photographed .wordmark-dot {
+  animation: dot-fly 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.32s both;
+}
+@keyframes dot-fly {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.2);
+  }
+  22% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), -260%) scale(1);
+  }
 }
 .identity-hint {
   display: flex;
@@ -2539,6 +2660,10 @@ summary:focus-visible {
   }
   .hero-wordmark:hover .wordmark-amp {
     transform: scale(0.78) rotate(12deg);
+  }
+  .hero-wordmark:hover .wordmark-full > span {
+    animation: name-hop 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 55ms);
   }
 }
 @media (hover: none) {
