@@ -1,28 +1,44 @@
 ---
 import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
-const projects = (await getCollection('projects')).sort((a,b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects')).sort((a,b) => a.data.order - b.data.order).slice(0,5);
+const host = (id: string) => id === 'bloom' ? 'bloom.store' : id === 'orbit' ? 'app.orbita.team' : `${id}.team`;
+const pad = (n: number) => String(n + 1).padStart(2, '0');
 ---
-<section class="work section" id="work" aria-labelledby="work-heading">
+<section class="work section" id="work" aria-labelledby="work-heading" data-work>
   <div class="section-top"><h2 id="work-heading">Меньше слов.<br/><span>Больше дела.</span></h2><p>Так могут выглядеть ваши продукты.<br/>Пока — концепты. Скоро — ваши истории.</p></div>
-  <div class="projects" id="featured-projects">
-    {projects.slice(0,2).map(({id, data: project}) => <article class:list={['project', `project-${id}`]}>
-      <a class="project-preview tilt" href={`/portfolio/?project=${id}`} aria-label={`Посмотреть концепт ${project.title}`} data-track={`project-${id}`}>
-        <div class="browser-bar"><span class="browser-dots"><i></i><i></i><i></i></span><span>{id === 'bloom' ? 'bloom.store' : id === 'orbit' ? 'app.orbita.team' : project.title}</span><Icon name="plus"/></div>
-        {id === 'bloom' ? <div class="bloom-ui">
-          <div class="bloom-nav"><b>bloom®</b><span>Уход, который чувствует.</span><span>Корзина (0)</span></div>
-          <div class="bloom-main"><div><span class="tiny">ЕСТЕСТВЕННО. ЕЖЕДНЕВНО.</span><h3>Ближе<br/>к себе.</h3><p>Маленький ритуал.<br/>Большая забота.</p><span class="bloom-shop">Найти свой уход <Icon/></span></div><img src="/images/bloom.webp" alt="Концепт продукции BLOOM: лавандовая банка и тюбик в предметной композиции" width="700" height="700" loading="lazy"/></div>
-          <div class="bloom-bottom"><span>Для вас. Для кожи. Для планеты.</span><span>100% заботы</span></div>
-        </div> : id === 'orbit' ? <div class="orbit-ui">
-          <aside class="orbit-side"><b class="orbit-logo">о<span>рбита</span></b><span class="side-active">Входящие <em>12</em></span><span>AI-ассистент</span><span>Контакты</span><span>Интеграции</span><span class="side-bottom">Команда студии <i>К</i></span></aside>
-          <div class="orbit-main"><div class="orbit-top"><b>Обзор рабочего дня</b><span>8 ноября <i>КИ</i></span></div><div class="orbit-welcome"><h3>Рутина под контролем.</h3><p>Вы занимайтесь главным. Остальное — Орбита.</p></div>
-          <div class="orbit-metrics"><div><span>Новые диалоги</span><b>24 <small>сегодня</small></b></div><div><span>В работе у AI</span><b>18 <small>диалогов</small></b></div><div><span>Ждут ответа</span><b>6 <small>ваших клиентов</small></b></div></div>
-          <div class="orbit-inbox"><div class="inbox-title"><b>Последние обращения</b><span>Все диалоги <Icon/></span></div>{[['М','Мария','Хочу записаться на консультацию','Telegram','AI ответил'],['А','Алексей','Подскажите стоимость доставки','Сайт','Нужен ответ'],['Д','Дарья','Спасибо, всё получила!','Telegram','Завершён']].map(([letter,name,msg,channel,status])=><div class="inbox-row"><i>{letter}</i><div><b>{name}</b><span>{msg}</span></div><span>{channel}</span><small>{status}</small></div>)}</div><div class="orbit-status"><i></i> AI-ассистент на связи <span>Все системы работают</span></div></div>
-        </div> : <img class="generic-project-image" src={project.image || '/images/brand-board.webp'} alt={`Визуальное направление ${project.title}`} loading="lazy" width="1000" height="750"/>}
-        <span class="project-open"><Icon/></span>
-      </a>
-      <div class="project-caption"><div><span class="concept">{project.concept ? 'Концепт' : 'Проект'} · {project.category}</span><h3><a href={`/portfolio/?project=${id}`}>{project.title}<Icon/></a></h3><p>{project.subtitle}</p></div><span class="project-stack">{project.stack.slice(0,3).join(' / ')}</span></div>
-    </article>)}
+  <div class="work-stage">
+    <div class="work-deck">
+      {projects.map(({id, data: project}, index) => <article class:list={['work-slide', `project-${id}`]} data-depth={index === 0 ? 0 : 3} aria-hidden={index > 0 ? 'true' : 'false'} inert={index > 0}>
+        <a class="project-preview" href={`/portfolio/?project=${id}`} aria-label={`Посмотреть концепт ${project.title}`} data-track={`project-${id}`}>
+          <div class="browser-bar"><span class="browser-dots"><i></i><i></i><i></i></span><span>{host(id)}</span><Icon name="plus"/></div>
+          {id === 'bloom' ? <div class="bloom-ui">
+            <div class="bloom-nav"><b>bloom®</b><span>Уход, который чувствует.</span><span>Корзина (0)</span></div>
+            <div class="bloom-main"><div><span class="tiny">ЕСТЕСТВЕННО. ЕЖЕДНЕВНО.</span><h3>Ближе<br/>к себе.</h3><p>Маленький ритуал.<br/>Большая забота.</p><span class="bloom-shop">Найти свой уход <Icon/></span></div><img src="/images/bloom.webp" alt="Концепт продукции BLOOM: лавандовая банка и тюбик в предметной композиции" width="700" height="700" loading="lazy"/></div>
+            <div class="bloom-bottom"><span>Для вас. Для кожи. Для планеты.</span><span>100% заботы</span></div>
+          </div> : id === 'orbit' ? <div class="orbit-ui">
+            <aside class="orbit-side"><b class="orbit-logo">о<span>рбита</span></b><span class="side-active">Входящие <em>12</em></span><span>AI-ассистент</span><span>Контакты</span><span>Интеграции</span><span class="side-bottom">Команда студии <i>К</i></span></aside>
+            <div class="orbit-main"><div class="orbit-top"><b>Обзор рабочего дня</b><span>8 ноября <i>КИ</i></span></div><div class="orbit-welcome"><h3>Рутина под контролем.</h3><p>Вы занимайтесь главным. Остальное — Орбита.</p></div>
+            <div class="orbit-metrics"><div><span>Новые диалоги</span><b>24 <small>сегодня</small></b></div><div><span>В работе у AI</span><b>18 <small>диалогов</small></b></div><div><span>Ждут ответа</span><b>6 <small>ваших клиентов</small></b></div></div>
+            <div class="orbit-inbox"><div class="inbox-title"><b>Последние обращения</b><span>Все диалоги <Icon/></span></div>{[['М','Мария','Хочу записаться на консультацию','Telegram','AI ответил'],['А','Алексей','Подскажите стоимость доставки','Сайт','Нужен ответ'],['Д','Дарья','Спасибо, всё получила!','Telegram','Завершён']].map(([letter,name,msg,channel,status])=><div class="inbox-row"><i>{letter}</i><div><b>{name}</b><span>{msg}</span></div><span>{channel}</span><small>{status}</small></div>)}</div><div class="orbit-status"><i></i> AI-ассистент на связи <span>Все системы работают</span></div></div>
+          </div> : <img class="generic-project-image" src={project.image || '/images/brand-board.webp'} alt={`Визуальное направление ${project.title}`} loading="lazy" width="1000" height="750"/>}
+          <span class="project-open"><Icon/></span>
+        </a>
+      </article>)}
+    </div>
+    <div class="work-meta">
+      <div class="work-captions">
+        {projects.map(({id, data: project}, index) => <div class:list={['work-caption', index === 0 && 'is-active']} inert={index > 0}>
+          <span class="concept">{project.concept ? 'Концепт' : 'Проект'} · {project.category}</span>
+          <h3><a href={`/portfolio/?project=${id}`}>{project.title}<Icon/></a></h3>
+          <p>{project.subtitle}</p>
+          <span class="project-stack">{project.stack.join(' / ')}</span>
+        </div>)}
+      </div>
+      <nav class="work-tabs" aria-label="Проекты">
+        {projects.map(({id, data: project}, index) => <a class:list={['work-tab', index === 0 && 'is-active']} href={`/portfolio/?project=${id}`} data-goto={index} aria-current={index === 0 ? 'true' : 'false'}><span>{pad(index)}</span>{project.title}</a>)}
+      </nav>
+    </div>
   </div>
   <a class="button all-projects" href="/portfolio/">Все проекты <Icon/></a>
 </section>

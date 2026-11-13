@@ -459,6 +459,10 @@ Desktop wheel scrolling uses Lenis with lerp 0.1, synchronized with the existing
 
 Reserve the elastic 3D roll for filled CTA pills and the menu control. Text actions, footer links, service headings, process titles and portfolio “Подробнее” stay on one plane: short icon movement and underline feedback. Dialog close uses a small planar rotation. Reduced motion removes these spatial effects.
 
+### Work carousel v0.8
+
+The home work section is now a deck of browser-frame cards: the active project sits in front with two more edges peeking below, and a numbered project index sits beside it on desktop. It advances itself every 5 s while the section is on screen; hovering the section adds an extra advance after 1.2 s, and the index switches a project immediately. The leaving card flies up with a tilt and fades in 0.32 s while the next rises out of the deck; the caption and the active index cross-fade with a 0.18 s delay so the labels never overlap. Hidden slides and captions are inert, so only the visible project is reachable by keyboard. Reduced motion and the no-JavaScript page keep the same deck without autoplay: the first project is server-rendered in front and the index links still work.
+
 ### Hero photo reveal v0.7
 
 Hover, keyboard focus or tap on the К&И monogram still reveals «Катя» and «Илья», now letter by letter with a staggered squash-and-stretch hop. After 1.3 s in that state the letters hop away and two photo mocks jump into their slots, one per name, while the blue ampersand stays in place; each mock releases a mint or lavender sticker dot that flies out of its inner corner and fades. Leaving the control returns the monogram. The mocks are grey 9:16 portrait cards in the sticker language (2 px black outline, 20 px radius) and are decorative, hidden from assistive technology. The stages are CSS keyframes on top of one 1.3-second timer; reduced motion keeps the same stages with instant states.

@@ -19,7 +19,7 @@ test("core customer journey and concept pages", async ({ page }) => {
   );
   await expect(page.locator("#result-progress")).toHaveText("4 / 7");
   await expect(page.locator(".footer-contacts")).toContainText("hello@example.com");
-  await page.locator(".project-caption a").first().click();
+  await page.locator(".work-caption.is-active a").click();
   await expect(page.locator("#case-bloom h2")).toHaveText("BLOOM");
   await expect(page.locator("#case-bloom .dialog-details")).toContainText(
     "Демонстрационный интерфейс",
@@ -89,6 +89,26 @@ for (const width of [320, 390, 768, 1166, 1440])
     }
   });
 
+test("work carousel advances on hover, by itself and by tab", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  await page.locator("#work").scrollIntoViewIfNeeded();
+  const front = page.locator('.work-slide[aria-hidden="false"]');
+  await expect(front).toHaveClass(/project-bloom/);
+  await page.locator(".work-stage").hover();
+  await page.waitForTimeout(1700);
+  await expect(front).toHaveClass(/project-orbit/);
+  await expect(page.locator(".work-caption.is-active h3")).toHaveText("ОРБИТА");
+  await page.waitForTimeout(5400);
+  await expect(front).toHaveClass(/project-pulse/);
+  await page.locator('.work-tab[data-goto="4"]').click();
+  await expect(front).toHaveClass(/project-renew/);
+  await expect(page.locator(".work-tab.is-active")).toContainText("RENEW");
+});
+
 test("reduced motion keeps page usable", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
@@ -100,6 +120,12 @@ test("reduced motion keeps page usable", async ({ page }) => {
   ).toBe("none");
   await page.locator('[data-step="6"]').click();
   await expect(page.locator("#result-state")).toHaveText("Проект в эфире");
+  await page.locator("#work").scrollIntoViewIfNeeded();
+  await page.locator(".work-stage").hover();
+  await page.waitForTimeout(1600);
+  await expect(page.locator('.work-slide[aria-hidden="false"]')).toHaveClass(
+    /project-bloom/,
+  );
 });
 
 test("essential content works without JavaScript", async ({ browser }) => {
@@ -109,7 +135,11 @@ test("essential content works without JavaScript", async ({ browser }) => {
   await expect(page.locator("h1")).toBeVisible();
   await page.locator('[data-service="legacy"] summary').click();
   await expect(page.locator('[data-service="legacy"] p')).toBeVisible();
-  await expect(page.locator(".project-caption a")).toHaveCount(2);
+  await expect(page.locator(".work-caption a")).toHaveCount(5);
+  await expect(page.locator(".work-caption.is-active")).toContainText("BLOOM");
+  await expect(page.locator('.work-slide[aria-hidden="false"]')).toHaveClass(
+    /project-bloom/,
+  );
   await context.close();
 });
 
@@ -266,17 +296,19 @@ for (const width of [320, 390, 414])
       });
       expect(remaining).toBeLessThan(90);
     }
-    const previews = await page.locator(".project-preview").evaluateAll((els) =>
-      els.map((el) => ({
-        height: el.getBoundingClientRect().height,
-        width: el.getBoundingClientRect().width,
-        transform: getComputedStyle(el).transform,
-      })),
-    );
-    expect(
-      previews.every((p) => p.height < 420 && p.transform === "none"),
-    ).toBe(true);
-    expect(Math.abs(previews[0].width - previews[1].width)).toBeLessThan(1);
+    await page.waitForTimeout(500);
+    const front = page.locator('.work-slide[aria-hidden="false"]');
+    const deckWidth = await page
+      .locator(".work-deck")
+      .evaluate((el) => el.getBoundingClientRect().width);
+    const preview = await front.locator(".project-preview").evaluate((el) => ({
+      height: el.getBoundingClientRect().height,
+      width: el.getBoundingClientRect().width,
+      transform: getComputedStyle(el).transform,
+    }));
+    expect(preview.height).toBeLessThan(420);
+    expect(preview.transform).toBe("none");
+    expect(Math.abs(preview.width - deckWidth)).toBeLessThan(2);
     await page.getByRole("link", { name: "Посмотреть концепт BLOOM" }).tap();
     await expect(page.locator("#case-bloom h2")).toHaveText("BLOOM");
     await context.close();
@@ -294,7 +326,7 @@ test("desktop collapse returns to a complete mobile service and portfolio layout
   await expect(page.locator(".service[open]")).toHaveCount(0);
   await page.locator("#work").scrollIntoViewIfNeeded();
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.waitForTimeout(600);
+  await page.waitForTimeout(1000);
   await expect(page.locator('[data-service="web"]')).toHaveAttribute(
     "open",
     "",
@@ -306,8 +338,7 @@ test("desktop collapse returns to a complete mobile service and portfolio layout
   await expect(page.locator(".art-code>b")).toHaveText("Давайте\nсделаем.");
   expect(
     await page
-      .locator(".project")
-      .first()
+      .locator('.work-slide[aria-hidden="false"]')
       .evaluate((el) => getComputedStyle(el).transform),
   ).toBe("none");
 });

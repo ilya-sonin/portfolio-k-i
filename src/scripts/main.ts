@@ -107,6 +107,92 @@ wordmark?.addEventListener("pointerleave", (event) => {
   if (wordmark.getAttribute("aria-pressed") !== "true") clearPhotoTimer();
 });
 
+const workStage = document.querySelector<HTMLElement>("[data-work]");
+if (workStage) {
+  const slides = Array.from(workStage.querySelectorAll<HTMLElement>(".work-slide"));
+  const captions = Array.from(
+    workStage.querySelectorAll<HTMLElement>(".work-caption"),
+  );
+  const tabs = Array.from(workStage.querySelectorAll<HTMLAnchorElement>(".work-tab"));
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const AUTOPLAY = 5000;
+  const HOVER_NUDGE = 1200;
+  let index = 0;
+  let timer: number | undefined;
+  let swapTimer: number | undefined;
+  let inView = false;
+
+  const show = (next: number) => {
+    const total = slides.length;
+    const target = ((next % total) + total) % total;
+    if (target === index || total < 2) return;
+    const previous = index;
+    const direction = target > previous ? 1 : -1;
+    index = target;
+    slides.forEach((slide, i) => {
+      const leaving = i === previous;
+      slide.classList.toggle("is-leaving", leaving);
+      slide.classList.toggle("back", leaving && direction < 0);
+      slide.dataset.depth = String(
+        leaving ? 0 : Math.min((i - index + total) % total, 3),
+      );
+      slide.inert = i !== index;
+      slide.setAttribute("aria-hidden", i === index ? "false" : "true");
+    });
+    captions.forEach((caption, i) => {
+      caption.classList.toggle("is-active", i === index);
+      caption.inert = i !== index;
+    });
+    tabs.forEach((tab, i) => {
+      tab.classList.toggle("is-active", i === index);
+      tab.setAttribute("aria-current", i === index ? "true" : "false");
+    });
+    // Park the leaving card at the back once it has flown out of sight.
+    window.clearTimeout(swapTimer);
+    swapTimer = window.setTimeout(() => {
+      slides[previous].classList.remove("is-leaving", "back");
+      slides[previous].dataset.depth = String(
+        Math.min((previous - index + total) % total, 3),
+      );
+    }, 750);
+  };
+
+  const schedule = (delay = AUTOPLAY) => {
+    window.clearTimeout(timer);
+    if (reducedMotion.matches || !inView || document.hidden || slides.length < 2)
+      return;
+    timer = window.setTimeout(() => {
+      show(index + 1);
+      schedule();
+    }, delay);
+  };
+
+  workStage.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") schedule(HOVER_NUDGE);
+  });
+  workStage.addEventListener("pointerleave", () => schedule());
+  workStage.addEventListener("focusin", () => window.clearTimeout(timer));
+  workStage.addEventListener("focusout", () => schedule());
+  tabs.forEach((tab) =>
+    tab.addEventListener("click", (event) => {
+      event.preventDefault();
+      show(Number(tab.dataset.goto || 0));
+      schedule(8000);
+    }),
+  );
+  new IntersectionObserver(
+    ([entry]) => {
+      inView = entry.isIntersecting;
+      schedule(inView ? 2600 : 0);
+    },
+    { threshold: 0.3 },
+  ).observe(workStage);
+  document.addEventListener("visibilitychange", () => schedule(600));
+  reducedMotion.addEventListener("change", () => schedule(600));
+  schedule();
+}
+
+
 const swaps = new WeakMap<HTMLElement, gsap.core.Timeline>();
 function swapScene(
   root: HTMLElement | null,
@@ -477,26 +563,6 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
         scrub: 1.2,
       },
     });
-  const portfolioMotion = gsap.matchMedia();
-  portfolioMotion.add("(min-width:761px)", () => {
-    gsap.utils.toArray<HTMLElement>(".project").forEach((project, index) => {
-      gsap.fromTo(
-        project,
-        { y: 60, rotation: index ? 2 : -2 },
-        {
-          y: -25,
-          rotation: 0,
-          ease: "none",
-          scrollTrigger: {
-            trigger: project,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 1.3,
-          },
-        },
-      );
-    });
-  });
   gsap.utils.toArray<HTMLElement>(".tech-line").forEach((row, index) => {
     gsap.fromTo(
       row,
@@ -534,7 +600,6 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
   return () => {
     splits.forEach((split) => split.revert());
     headings.forEach((heading) => heading.classList.remove("heading-reveal"));
-    portfolioMotion.revert();
     hero?.removeEventListener("pointermove", onMove as EventListener);
     hero?.removeEventListener("pointerleave", onLeave);
   };
