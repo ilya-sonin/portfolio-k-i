@@ -63,6 +63,19 @@ document.querySelectorAll<HTMLElement>(
   control.classList.add("roll-control");
 });
 const wordmark = document.querySelector<HTMLButtonElement>(".hero-wordmark");
+const PHOTO_DELAY = 2000;
+let photoTimer: number | undefined;
+function clearPhotoTimer() {
+  window.clearTimeout(photoTimer);
+  wordmark?.classList.remove("is-photographed");
+}
+function schedulePhotos() {
+  clearPhotoTimer();
+  photoTimer = window.setTimeout(
+    () => wordmark?.classList.add("is-photographed"),
+    PHOTO_DELAY,
+  );
+}
 function revealNames(reveal: boolean) {
   wordmark?.classList.toggle("is-revealed", reveal);
   wordmark?.setAttribute("aria-pressed", String(reveal));
@@ -70,6 +83,8 @@ function revealNames(reveal: boolean) {
     "aria-label",
     reveal ? "Катя и Илья — свернуть имена" : "К&И — раскрыть имена команды",
   );
+  if (reveal) schedulePhotos();
+  else clearPhotoTimer();
 }
 wordmark?.addEventListener("click", () =>
   revealNames(wordmark.getAttribute("aria-pressed") !== "true"),
@@ -80,6 +95,16 @@ wordmark?.addEventListener("focus", () => {
 wordmark?.addEventListener("blur", () => revealNames(false));
 wordmark?.addEventListener("keydown", (event) => {
   if (event.key === "Escape") revealNames(false);
+});
+// Hover reveals the names through CSS, so the photo swap needs its own timer.
+wordmark?.addEventListener("pointerenter", (event) => {
+  if (event.pointerType !== "mouse") return;
+  if (wordmark.getAttribute("aria-pressed") === "true") return;
+  schedulePhotos();
+});
+wordmark?.addEventListener("pointerleave", (event) => {
+  if (event.pointerType !== "mouse") return;
+  if (wordmark.getAttribute("aria-pressed") !== "true") clearPhotoTimer();
 });
 
 const swaps = new WeakMap<HTMLElement, gsap.core.Timeline>();
@@ -411,6 +436,7 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
       duration: 0.85,
       stagger: 0.08,
       ease: "power3.out",
+      clearProps: "opacity,transform",
     });
     gsap.from(".wordmark-amp", {
       scale: 0.88,

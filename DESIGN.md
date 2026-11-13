@@ -458,3 +458,7 @@ Desktop wheel scrolling uses Lenis with lerp 0.1, synchronized with the existing
 ### Control motion refinement v0.6
 
 Reserve the elastic 3D roll for filled CTA pills and the menu control. Text actions, footer links, service headings, process titles and portfolio “Подробнее” stay on one plane: short icon movement and underline feedback. Dialog close uses a small planar rotation. Reduced motion removes these spatial effects.
+
+### Hero photo reveal v0.7
+
+Hover, keyboard focus or tap on the К&И monogram still reveals «Катя» and «Илья». After 2 seconds in that state the names dissolve and two photo mocks rise into their slots, one per name, while the blue ampersand stays in place; leaving the control returns the monogram. The mocks are grey 4:3 cards in the sticker language (2 px black outline, 20 px radius) and are decorative, hidden from assistive technology. The stages are CSS transitions on top of one 2-second timer; reduced motion keeps the same stages with instant states.

@@ -157,6 +157,37 @@ for (const width of [390, 1166])
     }
   });
 
+test("hero reveals names first, then turns them into team photos", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(1500);
+  const mark = page.locator(".hero-wordmark");
+  const photoK = page.locator(".wordmark-photo-k");
+  const photoI = page.locator(".wordmark-photo-i");
+  const bottom = await page.locator(".hero-bottom").boundingBox();
+  await expect(photoK).toHaveCSS("opacity", "0");
+
+  await mark.hover();
+  await page.waitForTimeout(800);
+  await expect(page.locator(".wordmark-full").first()).toHaveCSS("opacity", "1");
+  await expect(photoK).toHaveCSS("opacity", "0");
+
+  await page.waitForTimeout(2400);
+  await expect(mark).toHaveClass(/is-photographed/);
+  await expect(photoK).toHaveCSS("opacity", "1");
+  await expect(photoI).toHaveCSS("opacity", "1");
+  await expect(page.locator(".wordmark-name").first()).toHaveCSS("opacity", "0");
+  expect((await page.locator(".hero-bottom").boundingBox())?.y).toBe(bottom?.y);
+
+  await page.mouse.move(700, 20);
+  await page.waitForTimeout(900);
+  await expect(photoK).toHaveCSS("opacity", "0");
+  await expect(mark).not.toHaveClass(/is-photographed/);
+});
+
 test("K&I reveals names with keyboard and touch without moving layout", async ({
   page,
 }) => {
@@ -175,6 +206,9 @@ test("K&I reveals names with keyboard and touch without moving layout", async ({
       .first()
       .evaluate((el) => getComputedStyle(el).opacity),
   ).toBe("1");
+  expect((await page.locator(".hero-bottom").boundingBox())?.y).toBe(before?.y);
+  await page.waitForTimeout(2200);
+  await expect(page.locator(".wordmark-photo-k")).toHaveCSS("opacity", "1");
   expect((await page.locator(".hero-bottom").boundingBox())?.y).toBe(before?.y);
   await page.keyboard.press("Escape");
   await expect(mark).toHaveAttribute("aria-pressed", "false");
