@@ -38,7 +38,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
       <nav class="work-tabs" aria-label="Проекты">
         {projects.map(({id, data: project}, index) => <a class:list={['work-tab', index === 0 && 'is-active']} href={`/portfolio/?project=${id}`} data-goto={index} aria-current={index === 0 ? 'true' : 'false'}><span>{pad(index)}</span>{project.title}</a>)}
       </nav>
+      <a class="button all-projects" href="/portfolio/">Все проекты <Icon/></a>
     </div>
   </div>
-  <a class="button all-projects" href="/portfolio/">Все проекты <Icon/></a>
 </section>
