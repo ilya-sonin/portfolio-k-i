@@ -20,9 +20,9 @@ test("core customer journey and concept pages", async ({ page }) => {
   await expect(page.locator("#result-progress")).toHaveText("4 / 7");
   await expect(page.locator(".footer-contacts")).toContainText("hello@example.com");
   await page.locator(".work-caption.is-active a").click();
-  await expect(page.locator("#case-bloom h2")).toHaveText("BLOOM");
-  await expect(page.locator("#case-bloom .dialog-details")).toContainText(
-    "Демонстрационный интерфейс",
+  await expect(page.locator("#case-borisovo h2")).toHaveText("BORISOVO CLUB");
+  await expect(page.locator("#case-borisovo .dialog-details")).toContainText(
+    "15 000",
   );
   expect(errors).toEqual([]);
 });
@@ -97,16 +97,16 @@ test("work carousel advances on hover, by itself and by tab", async ({
   await page.evaluate(() => document.fonts.ready);
   await page.locator("#work").scrollIntoViewIfNeeded();
   const front = page.locator('.work-slide[aria-hidden="false"]');
-  await expect(front).toHaveClass(/project-bloom/);
+  await expect(front).toHaveClass(/project-borisovo/);
   await page.locator(".work-stage").hover();
   await page.waitForTimeout(1700);
-  await expect(front).toHaveClass(/project-orbit/);
-  await expect(page.locator(".work-caption.is-active h3")).toHaveText("ОРБИТА");
+  await expect(front).toHaveClass(/project-hardcomp/);
+  await expect(page.locator(".work-caption.is-active h3")).toHaveText("HARDCOMP.RU");
   await page.waitForTimeout(5400);
-  await expect(front).toHaveClass(/project-pulse/);
+  await expect(front).toHaveClass(/project-flowlink/);
   await page.locator('.work-tab[data-goto="4"]').click();
-  await expect(front).toHaveClass(/project-renew/);
-  await expect(page.locator(".work-tab.is-active")).toContainText("RENEW");
+  await expect(front).toHaveClass(/project-assistly/);
+  await expect(page.locator(".work-tab.is-active")).toContainText("ASSISTLY");
 });
 
 test("reduced motion keeps page usable", async ({ page }) => {
@@ -124,7 +124,7 @@ test("reduced motion keeps page usable", async ({ page }) => {
   await page.locator(".work-stage").hover();
   await page.waitForTimeout(1600);
   await expect(page.locator('.work-slide[aria-hidden="false"]')).toHaveClass(
-    /project-bloom/,
+    /project-borisovo/,
   );
 });
 
@@ -136,9 +136,9 @@ test("essential content works without JavaScript", async ({ browser }) => {
   await page.locator('[data-service="legacy"] summary').click();
   await expect(page.locator('[data-service="legacy"] p')).toBeVisible();
   await expect(page.locator(".work-caption a")).toHaveCount(5);
-  await expect(page.locator(".work-caption.is-active")).toContainText("BLOOM");
+  await expect(page.locator(".work-caption.is-active")).toContainText("BORISOVO CLUB");
   await expect(page.locator('.work-slide[aria-hidden="false"]')).toHaveClass(
-    /project-bloom/,
+    /project-borisovo/,
   );
   await context.close();
 });
@@ -309,8 +309,8 @@ for (const width of [320, 390, 414])
     expect(preview.height).toBeLessThan(420);
     expect(preview.transform).toBe("none");
     expect(Math.abs(preview.width - deckWidth)).toBeLessThan(2);
-    await page.getByRole("link", { name: "Посмотреть концепт BLOOM" }).tap();
-    await expect(page.locator("#case-bloom h2")).toHaveText("BLOOM");
+    await page.getByRole("link", { name: "Посмотреть проект BORISOVO CLUB" }).tap();
+    await expect(page.locator("#case-borisovo h2")).toHaveText("BORISOVO CLUB");
     await context.close();
   });
 

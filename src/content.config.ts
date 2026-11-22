@@ -15,6 +15,7 @@ const projects = defineCollection({
     gallery: z.array(z.string()).default([]),
     order: z.number(),
     concept: z.boolean().default(true),
+    earlyScreenshots: z.boolean().default(false),
     url: z.url().optional(),
   }),
 });

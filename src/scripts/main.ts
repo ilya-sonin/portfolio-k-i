@@ -563,22 +563,6 @@ mm.add("(prefers-reduced-motion: no-preference)", () => {
         scrub: 1.2,
       },
     });
-  gsap.utils.toArray<HTMLElement>(".tech-line").forEach((row, index) => {
-    gsap.fromTo(
-      row,
-      { x: index % 2 ? -70 : 70 },
-      {
-        x: index % 2 ? 70 : -70,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".ecosystem",
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 1,
-        },
-      },
-    );
-  });
   const fine = window.matchMedia("(hover:hover) and (pointer:fine)");
   const amp = document.querySelector<HTMLElement>("#hero-amp");
   const onMove = (event: PointerEvent) => {

@@ -5,6 +5,35 @@ import Work from '../components/Work.astro';
 import Process from '../components/Process.astro';
 import Icon from '../components/Icon.astro';
 import BadgeDepth from '../components/BadgeDepth.astro';
+
+const techRows = [
+  [
+    { name: 'Astro', icon: 'sparkle' }, { name: 'React', tone: 'tech-dark' }, { name: 'Vue' },
+    { name: 'TypeScript' }, { name: 'JavaScript' }, { name: 'Next.js' }, { name: 'Nuxt' },
+    { name: 'HTMX' }, { name: 'Tailwind CSS', tone: 'tech-blue' }, { name: 'Storybook' },
+    { name: 'TanStack Query' }, { name: 'Zustand' }, { name: 'ECharts' }, { name: 'SCSS' },
+  ],
+  [
+    { name: 'Python', tone: 'tech-dark' }, { name: 'Go' }, { name: 'Node.js' }, { name: 'PHP' },
+    { name: 'NestJS' }, { name: 'FastAPI' }, { name: 'Laravel' }, { name: 'PostgreSQL', tone: 'tech-blue' },
+    { name: 'Redis' }, { name: 'ClickHouse' }, { name: 'MongoDB' }, { name: 'PocketBase' },
+    { name: 'pgvector' }, { name: 'Qdrant' }, { name: '1С' }, { name: 'Supabase' },
+  ],
+  [
+    { name: 'AI API', tone: 'tech-purple', icon: 'sparkle' }, { name: 'LLM' }, { name: 'RAG' },
+    { name: 'LangGraph' }, { name: 'LangChain' }, { name: 'MCP' }, { name: 'n8n', tone: 'tech-green' },
+    { name: 'Docker', tone: 'tech-dark' }, { name: 'Kubernetes' }, { name: 'Nginx' },
+    { name: 'GitHub Actions' }, { name: 'Prometheus' }, { name: 'Grafana' }, { name: 'OpenTelemetry' },
+  ],
+  [
+    { name: 'Telegram', tone: 'tech-blue', icon: 'send' }, { name: 'WhatsApp' }, { name: 'MAX' },
+    { name: 'Битрикс24', tone: 'tech-dark' }, { name: 'Google Ads' }, { name: 'Яндекс.Директ' },
+    { name: 'Google Sheets' }, { name: 'Google Docs' }, { name: 'Google Workspace' }, { name: 'Notion' },
+    { name: 'Salesforce' }, { name: 'Microsoft Graph' }, { name: 'Okta' }, { name: 'Wildberries' },
+    { name: 'Ozon' }, { name: 'S3' }, { name: 'Эквайринг' }, { name: 'Webhooks' },
+    { name: 'REST API' }, { name: 'Ваш API', tone: 'tech-green', icon: 'link' },
+  ],
+];
 ---
 <Layout>
 <main id="main">
@@ -32,7 +61,15 @@ import BadgeDepth from '../components/BadgeDepth.astro';
 <Work/>
 <section class="legacy-banner section"><div><span class="object-sprite object-mint" aria-hidden="true"></span><h2>Ваш код видел жизнь?<br/>Дадим ему <span>новую.</span></h2></div><p>Старый PHP, чужая CMS или проект без документации — разберёмся. Начнём с аудита, сохраним работающие решения и обновим то, что мешает расти.</p><a class="button button-light" href="#contact">Обсудить мой проект <Icon/></a></section>
 <Process/>
-<section id="ecosystem" class="ecosystem section" aria-labelledby="ecosystem-heading"><div class="section-top"><h2 id="ecosystem-heading">Не один стек.<br/>Ваше <span>решение.</span></h2><p>Подбираем технологии под задачу.<br/>И подружим их с тем, что уже<br/>работает в вашем бизнесе.</p></div><div class="tech-universe"><div class="tech-line tech-line-one"><span>Astro <Icon name="sparkle"/></span><span>React</span><span class="tech-dark">Python</span><span>TypeScript</span><span>Go</span></div><div class="tech-line tech-line-two"><span class="tech-purple">AI API <Icon name="sparkle"/></span><span>1C</span><span class="tech-blue">Telegram <Icon name="send"/></span><span>PostgreSQL</span><span>PHP</span></div><div class="tech-line tech-line-three"><span>n8n</span><span class="tech-dark">Docker</span><span>Битрикс24</span><span class="tech-green">Ваш API <Icon name="link"/></span><span>Redis</span></div></div><p class="tech-caption">Современные инструменты. Российские сервисы. Ваша инфраструктура.</p></section>
+<section id="ecosystem" class="ecosystem section" aria-labelledby="ecosystem-heading"><div class="section-top"><h2 id="ecosystem-heading">Не один стек.<br/>Ваше <span>решение.</span></h2><p>Подбираем технологии под задачу.<br/>И подружим их с тем, что уже<br/>работает в вашем бизнесе.</p></div><div class="tech-universe" role="group" aria-label="Технологии, с которыми мы работаем">
+  {techRows.map((row, rowIndex) => <div class:list={['tech-line', `tech-line-${rowIndex + 1}`]}>
+    <div class="tech-track">
+      {[0, 1].map((copy) => <div class="tech-group" aria-hidden={copy === 1 ? 'true' : undefined}>
+        {row.map((item) => <span class:list={['tech-pill', item.tone]}>{item.name}{item.icon && <Icon name={item.icon}/>}</span>)}
+      </div>)}
+    </div>
+  </div>)}
+</div><p class="tech-caption">Современные инструменты. Российские сервисы. Ваша инфраструктура.</p></section>
 <section id="contact" class="contact section" aria-labelledby="contact-heading"><div class="contact-top"><span>БОЛЬШИЕ ПРОЕКТЫ НАЧИНАЮТСЯ С «ПРИВЕТ».</span><Icon name="sparkle"/></div><h2 id="contact-heading">ЕСТЬ ИДЕЯ?<br/><span>МЫ НА СВЯЗИ.</span></h2><div class="contact-bottom"><p>Не нужно идеальное ТЗ.<br/>Расскажите, что хотите сделать.<br/>Разберёмся вместе.</p><div class="contact-options"><a class="button" href="#footer-contacts">Написать в Telegram <Icon name="send"/></a><div><a class="text-link" href="mailto:hello@example.com">Email <Icon/></a><a class="text-link" href="#footer-contacts">MAX <Icon/></a><a class="text-link" href="#footer-contacts">WhatsApp <Icon/></a></div></div></div></section>
 </main>
 </Layout>
