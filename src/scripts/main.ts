@@ -593,15 +593,17 @@ const entryMotion = gsap.matchMedia();
 entryMotion.add("(prefers-reduced-motion: no-preference)", () => {
  if (!document.querySelector(".portfolio-page")) return;
  gsap.from(".portfolio-intro", {y:22,opacity:.35,duration:.7,ease:"power3.out"});
- gsap.utils.toArray<HTMLElement>(".portfolio-tile").forEach((tile,index)=>gsap.from(tile,{y:28,opacity:.25,duration:.6,delay:(index%3)*.07,ease:"power3.out",scrollTrigger:{trigger:tile,start:"top 95%",once:true},clearProps:"transform,opacity"}));
+ gsap.utils.toArray<HTMLElement>(".portfolio-tile").forEach((tile,index)=>gsap.from(tile,{y:28,duration:.6,delay:(index%3)*.07,ease:"power3.out",scrollTrigger:{trigger:tile,start:"top 95%",once:true},clearProps:"transform"}));
 });
 function openProject(id: string) {
  const dialog=document.getElementById(`case-${id}`);
  if(!(dialog instanceof HTMLDialogElement) || dialog.open) return;
+ const body=dialog.querySelector<HTMLElement>(".dialog-inner");
  dialog.showModal();
+ body?.focus({preventScroll:true});
+ if(body)body.scrollTop=0;
  smoothScroll?.stop();
  const url=new URL(location.href);url.searchParams.set("project",id);history.replaceState(null,"",url);
- const body=dialog.querySelector<HTMLElement>(".dialog-inner");if(body)body.scrollTop=0;
  if(!reducedMotion.matches) dialog.animate([{opacity:0,transform:"translateY(20px) scale(.97)"},{opacity:1,transform:"translateY(0) scale(1)"}],{duration:320,easing:"cubic-bezier(.16,1,.3,1)"});
 }
 document.querySelectorAll<HTMLButtonElement>("[data-dialog]").forEach(button=>button.addEventListener("click",()=>openProject((button.dataset.dialog || "").replace(/^case-/,""))));
@@ -621,3 +623,9 @@ document.querySelectorAll<HTMLDialogElement>(".case-dialog").forEach(dialog=>{
 
 const requestedProject=new URL(location.href).searchParams.get("project");
 if(requestedProject) openProject(requestedProject);
+const filterButtons=document.querySelectorAll<HTMLButtonElement>(".portfolio-filters button[data-filter]");
+filterButtons.forEach(button=>button.addEventListener("click",()=>{
+ const filter=button.dataset.filter;
+ filterButtons.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+ document.querySelectorAll<HTMLElement>(".portfolio-tile").forEach(tile=>{tile.hidden=filter!=="all"&&tile.dataset.category!==filter;});
+}));

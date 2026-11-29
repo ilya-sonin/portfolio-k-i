@@ -5,7 +5,7 @@ const projects = (await getCollection('projects')).filter(p => !p.data.concept).
 const pad = (n: number) => String(n + 1).padStart(2, '0');
 ---
 <section class="work section" id="work" aria-labelledby="work-heading" data-work>
-  <div class="section-top"><h2 id="work-heading">Меньше слов.<br/><span>Больше дела.</span></h2><p>Сайты, сервисы и автоматизация.<br/>Каждый проект — со своим результатом.</p></div>
+  <div class="section-top"><h2 id="work-heading">Меньше слов.<br/><span>Больше дела.</span></h2><p>Сайты, сервисы и автоматизация.<br/>Каждый кейс — со своим результатом.</p></div>
   <div class="work-stage">
     <div class="work-deck">
       {projects.map(({id, data: project}, index) => <article class:list={['work-slide', `project-${id}`]} data-depth={index === 0 ? 0 : 3} aria-hidden={index > 0 ? 'true' : 'false'} inert={index > 0}>
@@ -20,6 +20,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
       <div class="work-captions">
         {projects.map(({id, data: project}, index) => <div class:list={['work-caption', index === 0 && 'is-active']} inert={index > 0}>
           <span class="concept">{project.concept ? 'Концепт' : 'Проект'} · {project.category}</span>
+          {project.earlyScreenshots && <span class="concept concept-early">Ранние скриншоты</span>}
           <h3><a href={`/portfolio/?project=${id}`}>{project.title}<Icon/></a></h3>
           <p>{project.subtitle}</p>
           <span class="project-stack">{project.stack.join(' / ')}</span>

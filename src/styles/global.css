@@ -1695,7 +1695,7 @@ summary:focus-visible {
   display: flex;
   justify-content: space-between;
   gap: 20px;
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.5;
 }
 .footer-bottom a {
@@ -3752,3 +3752,22 @@ html{scrollbar-gutter:stable}html:has(.case-dialog[open]){overflow:hidden}.case-
 html.lenis { scroll-behavior: auto; }
 .heading-reveal { perspective: 1000px; }
 .heading-line { transform-origin: left center; backface-visibility: hidden; }
+
+/* Case filters, disclosure and dialog access */
+.portfolio-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 34px; }
+.portfolio-filters button { font: inherit; font-size: 12px; font-weight: 700; padding: 8px 14px; border: 1px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.portfolio-filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.portfolio-filters button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.portfolio-tile[hidden] { display: none; }
+.concept-early { background: var(--yellow); }
+.portfolio-grid .concept { font-size: 12px; }
+.dialog-inner:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+.case-cta { margin-top: 28px; }
+.work-caption .project-stack { font-size: 11px; }
+@media (max-width: 760px) {
+  .portfolio-grid { grid-template-columns: 1fr; gap: 16px; }
+  .tile-image img { aspect-ratio: auto; height: auto; }
+  .portfolio-grid .concept { font-size: 11px; }
+  .portfolio-filters button { padding: 9px 13px; }
+  .footer-contacts { font-size: 12px; }
+}
