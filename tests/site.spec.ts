@@ -4,7 +4,7 @@ test("core customer journey and concept pages", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto("/");
+  await page.goto("/portfolio-k-i/");
   await page.evaluate(() => document.fonts.ready);
   await expect(page.locator("h1")).toContainText("К&И");
   await page.locator('[data-service="ai"] summary').click();
@@ -18,7 +18,8 @@ test("core customer journey and concept pages", async ({ page }) => {
     "Первый концепт готов",
   );
   await expect(page.locator("#result-progress")).toHaveText("4 / 7");
-  await expect(page.locator(".footer-contacts")).toContainText("hello@example.com");
+  await expect(page.locator(".footer-contacts")).toContainText("orders_k-i@mail.ru");
+  await expect(page.locator(".footer-contacts")).toContainText("@no_canary");
   await page.locator(".work-caption.is-active a").click();
   await expect(page.locator("#case-borisovo h2")).toHaveText("BORISOVO CLUB");
   await expect(page.locator("#case-borisovo .dialog-details")).toContainText(
@@ -30,7 +31,7 @@ test("core customer journey and concept pages", async ({ page }) => {
 for (const width of [320, 390, 768, 1166, 1440])
   test(`layout at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: width < 500 ? 844 : 1000 });
-    await page.goto("/");
+    await page.goto("/portfolio-k-i/");
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(1500);
     expect(
@@ -93,7 +94,7 @@ test("work carousel advances on hover, by itself and by tab", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
+  await page.goto("/portfolio-k-i/");
   await page.evaluate(() => document.fonts.ready);
   await page.locator("#work").scrollIntoViewIfNeeded();
   const front = page.locator('.work-slide[aria-hidden="false"]');
@@ -111,7 +112,7 @@ test("work carousel advances on hover, by itself and by tab", async ({
 
 test("reduced motion keeps page usable", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  await page.goto("/portfolio-k-i/");
   await expect(page.locator(".hero-wordmark")).toBeVisible();
   expect(
     await page
@@ -131,7 +132,7 @@ test("reduced motion keeps page usable", async ({ page }) => {
 test("essential content works without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto("http://127.0.0.1:4321/");
+  await page.goto("http://127.0.0.1:4321/portfolio-k-i/");
   await expect(page.locator("h1")).toBeVisible();
   await page.locator('[data-service="legacy"] summary').click();
   await expect(page.locator('[data-service="legacy"] p')).toBeVisible();
@@ -148,7 +149,7 @@ for (const width of [390, 1166])
     page,
   }) => {
     await page.setViewportSize({ width, height: 1153 });
-    await page.goto("/");
+    await page.goto("/portfolio-k-i/");
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(1100);
     const documentTop = (selector: string) =>
@@ -191,7 +192,7 @@ test("hero reveals names first, then turns them into team photos", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
+  await page.goto("/portfolio-k-i/");
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(1500);
   const mark = page.locator(".hero-wordmark");
@@ -209,6 +210,9 @@ test("hero reveals names first, then turns them into team photos", async ({
   await expect(mark).toHaveClass(/is-photographed/);
   await expect(photoK).toHaveCSS("opacity", "1");
   await expect(photoI).toHaveCSS("opacity", "1");
+  await expect(photoK.locator("img")).toHaveAttribute("src", "/portfolio-k-i/images/team/katya.webp");
+  await expect(photoI.locator("img")).toHaveAttribute("src", "/portfolio-k-i/images/team/ilya.webp");
+  expect(await photoK.locator("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator(".wordmark-name").first()).toHaveCSS("opacity", "0");
   expect((await page.locator(".hero-bottom").boundingBox())?.y).toBe(bottom?.y);
 
@@ -222,7 +226,7 @@ test("K&I reveals names with keyboard and touch without moving layout", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
+  await page.goto("/portfolio-k-i/");
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(1100);
   const mark = page.locator(".hero-wordmark");
@@ -258,7 +262,7 @@ for (const width of [320, 390, 414])
       hasTouch: true,
     });
     const page = await context.newPage();
-    await page.goto("http://127.0.0.1:4321");
+    await page.goto("http://127.0.0.1:4321/portfolio-k-i/");
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(1200);
     const controls = await page.locator(".hero-actions>a").evaluateAll((els) =>
@@ -318,7 +322,7 @@ test("desktop collapse returns to a complete mobile service and portfolio layout
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
-  await page.goto("/");
+  await page.goto("/portfolio-k-i/");
   await page.evaluate(() => document.fonts.ready);
   await page.locator('[data-service="legacy"] summary').click();
   await page.waitForTimeout(500);

@@ -3,15 +3,17 @@ import { getCollection } from 'astro:content';
 import Icon from './Icon.astro';
 const projects = (await getCollection('projects')).filter(p => !p.data.concept).sort((a,b) => a.data.order - b.data.order).slice(0,5);
 const pad = (n: number) => String(n + 1).padStart(2, '0');
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const asset = (src?: string) => `${base}${(src || '/images/brand-board.webp').replace(/^\//, '')}`;
 ---
 <section class="work section" id="work" aria-labelledby="work-heading" data-work>
   <div class="section-top"><h2 id="work-heading">Меньше слов.<br/><span>Больше дела.</span></h2><p>Сайты, сервисы и автоматизация.<br/>Каждый кейс — со своим результатом.</p></div>
   <div class="work-stage">
     <div class="work-deck">
       {projects.map(({id, data: project}, index) => <article class:list={['work-slide', `project-${id}`]} data-depth={index === 0 ? 0 : 3} aria-hidden={index > 0 ? 'true' : 'false'} inert={index > 0}>
-        <a class="project-preview" href={`/portfolio/?project=${id}`} aria-label={`Посмотреть проект ${project.title}`} data-track={`project-${id}`}>
+        <a class="project-preview" href={`${base}portfolio/?project=${id}`} aria-label={`Посмотреть проект ${project.title}`} data-track={`project-${id}`}>
           <div class="browser-bar"><span class="browser-dots"><i></i><i></i><i></i></span><Icon name="plus"/></div>
-          <img class="generic-project-image" src={project.image || '/images/brand-board.webp'} alt={`Интерфейс проекта ${project.title}`} loading="lazy" width="1280" height="800"/>
+          <img class="generic-project-image" src={asset(project.image)} alt={`Интерфейс проекта ${project.title}`} loading="lazy" width="1280" height="800"/>
           <span class="project-open"><Icon/></span>
         </a>
       </article>)}
@@ -21,15 +23,15 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
         {projects.map(({id, data: project}, index) => <div class:list={['work-caption', index === 0 && 'is-active']} inert={index > 0}>
           <span class="concept">{project.concept ? 'Концепт' : 'Проект'} · {project.category}</span>
           {project.earlyScreenshots && <span class="concept concept-early">Ранние скриншоты</span>}
-          <h3><a href={`/portfolio/?project=${id}`}>{project.title}<Icon/></a></h3>
+          <h3><a href={`${base}portfolio/?project=${id}`}>{project.title}<Icon/></a></h3>
           <p>{project.subtitle}</p>
           <span class="project-stack">{project.stack.join(' / ')}</span>
         </div>)}
       </div>
       <nav class="work-tabs" aria-label="Проекты">
-        {projects.map(({id, data: project}, index) => <a class:list={['work-tab', index === 0 && 'is-active']} href={`/portfolio/?project=${id}`} data-goto={index} aria-current={index === 0 ? 'true' : 'false'}><span>{pad(index)}</span>{project.title}</a>)}
+        {projects.map(({id, data: project}, index) => <a class:list={['work-tab', index === 0 && 'is-active']} href={`${base}portfolio/?project=${id}`} data-goto={index} aria-current={index === 0 ? 'true' : 'false'}><span>{pad(index)}</span>{project.title}</a>)}
       </nav>
-      <a class="button all-projects" href="/portfolio/">Все проекты <Icon/></a>
+      <a class="button all-projects" href={`${base}portfolio/`}>Все проекты <Icon/></a>
     </div>
   </div>
 </section>

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('button springs past its resting face, reverses, and retains its hit area', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/portfolio-k-i/');
   const button = page.locator('.nav-cta');
   await expect(button).toHaveClass(/roll-control/);
   const box = await button.boundingBox();
@@ -35,7 +35,7 @@ test('button springs past its resting face, reverses, and retains its hit area',
 
 test('reduced motion preserves feedback without spatial movement', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/portfolio-k-i/');
   const button = page.locator('.nav-cta');
   await button.hover();
   await expect(button.locator('.roll-back')).toHaveCSS('opacity', '1');
